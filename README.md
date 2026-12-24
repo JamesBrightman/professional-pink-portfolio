@@ -2,7 +2,7 @@
 
 The professional portfolio of Brooke, known online as [bigpinkenergy](https://www.instagram.com/bigpinkenergy/): client work in design, video and photography, alongside personal art and making.
 
-Live site: [jamesbrightman.github.io/professional-pink-portfolio](https://jamesbrightman.github.io/professional-pink-portfolio/)
+Live site: [portfolio.pink](https://portfolio.pink/)
 
 This started as a copy of [big-pink-portfolio](https://github.com/JamesBrightman/big-pink-portfolio), the site at [bigpinkenergy.com](https://www.bigpinkenergy.com/). The two are now separate: changes here don't affect that site.
 
@@ -119,7 +119,7 @@ Built with [Next.js 16](https://nextjs.org/), [React 19](https://react.dev/), [T
 
 Pushing to `main` runs [`deploy-pages.yml`](.github/workflows/deploy-pages.yml), which builds the static site and publishes it to GitHub Pages. It can also be run by hand from the repo's Actions tab.
 
-The build takes its base path from the repo's Pages settings, so it works at the default address or on a custom domain. After adding or changing a custom domain, run the workflow again.
+The build takes its base path from the repo's Pages settings, which currently use the custom domain `portfolio.pink`. If the domain changes, run the workflow again. Its DNS is on Cloudflare, where the records must stay on "DNS only" so GitHub can renew the HTTPS certificate.
 
 ## Analytics
 

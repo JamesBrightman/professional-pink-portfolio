@@ -4,7 +4,7 @@ import { SocialDock } from "@/components/SocialDock";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Big Pink Portfolio",
+  title: "Professional Pink Portfolio",
   description: "Creative portfolio for bigpinkenergy",
 };
 
