@@ -5,7 +5,7 @@ import { pushAnalyticsEvent } from "@/components/analytics/analytics";
 
 const WEB3FORMS_ACCESS_KEY = "0298bff7-9490-4cde-9a42-26922dc72d82";
 const fieldClassName =
-  "w-full rounded-[1.2rem] border border-white/18 bg-white/12 px-4 py-3 text-white outline-none transition placeholder:text-white/45 focus:border-white/50 focus:bg-white/18 disabled:cursor-not-allowed disabled:border-white/10 disabled:bg-white/6 disabled:text-white/45 disabled:placeholder:text-white/35";
+  "w-full rounded-[1.2rem] border-2 border-brand/40 bg-white px-4 py-3 text-foreground outline-none transition placeholder:text-foreground/55 focus:border-brand disabled:cursor-not-allowed disabled:opacity-50";
 
 export function AboutContactForm() {
   const [name, setName] = useState("");
@@ -136,20 +136,20 @@ export function AboutContactForm() {
         <button
           type="submit"
           disabled={status === "sent" || status === "sending"}
-          className="rounded-full border border-[#8b0f57] bg-[#8b0f57] px-6 py-3 text-sm font-semibold text-white transition hover:bg-[#6f0c45] focus:outline-none focus-visible:ring-2 focus-visible:ring-white/80 focus-visible:ring-offset-2 focus-visible:ring-offset-transparent disabled:cursor-not-allowed disabled:border-white/18 disabled:bg-white/18 disabled:text-white/45 disabled:hover:bg-white/18"
+          className="rounded-full border border-[#8b0f57] bg-[#8b0f57] px-6 py-3 text-sm font-semibold text-white transition hover:bg-[#6f0c45] focus:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50"
         >
           {status === "sending" ? "SENDING" : "SUBMIT"}
         </button>
       </div>
 
       {status === "sent" ? (
-        <p className="text-center text-sm font-semibold text-white/82">
+        <p className="text-center text-sm font-semibold text-foreground">
           Thanks for your email!
         </p>
       ) : null}
 
       {status === "error" ? (
-        <p className="text-sm font-semibold text-white/82">
+        <p className="text-sm font-semibold text-foreground">
           SOMETHING WENT WRONG. PLEASE TRY AGAIN.
         </p>
       ) : null}

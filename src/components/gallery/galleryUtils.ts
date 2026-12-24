@@ -1,13 +1,5 @@
-import type { AssetFile, AssetFolder } from "@/lib/assets";
+import type { AssetFile } from "@/lib/assets";
 import { MASONRY_GUTTER } from "@/components/gallery/galleryConstants";
-
-export function collectFiles(folder: AssetFolder): AssetFile[] {
-  const childFiles = folder.folders.flatMap(collectFiles);
-
-  return [...folder.files, ...childFiles].sort(
-    (a, b) => Date.parse(b.date) - Date.parse(a.date),
-  );
-}
 
 export function formatAssetYear(date: string) {
   return new Intl.DateTimeFormat("en-GB", {

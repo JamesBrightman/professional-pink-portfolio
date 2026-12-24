@@ -5,30 +5,31 @@ import path from "node:path";
 import { z } from "zod";
 
 export type AssetKind = "image" | "video";
+export type AssetCategory = "professional" | "personal";
 
 export const ASSET_DATE_PATTERN = /^\d{4}-\d{2}-\d{2}$/;
 
 export const assetMetadataItemSchema = z.object({
   fileName: z.string().min(1),
-  description: z.string().min(1),
+  title: z.string().min(1),
+  description: z.string().optional(),
   date: z.string().regex(ASSET_DATE_PATTERN, "Use YYYY-MM-DD"),
+  category: z.enum(["professional", "personal"]),
 });
 
 export const assetMetadataSchema = z.array(assetMetadataItemSchema);
 
-export type AssetMetadataItem = {
-  fileName: string;
-  description: string;
-  date: string;
-};
+export type AssetMetadataItem = z.infer<typeof assetMetadataItemSchema>;
 
 export type AssetFile = {
   name: string;
   src: string;
   thumbnailSrc?: string;
   kind: AssetKind;
-  description: string;
+  title: string;
+  description?: string;
   date: string;
+  category: AssetCategory;
   width?: number;
   height?: number;
 };
@@ -119,16 +120,7 @@ async function readFolderMetadata(folderPath: string) {
     const rawMetadata = await fs.readFile(metadataPath, "utf8");
     const parsedMetadata = assetMetadataSchema.parse(JSON.parse(rawMetadata));
 
-    return new Map(
-      parsedMetadata.map((item) => [
-        item.fileName,
-        {
-          fileName: item.fileName,
-          description: item.description,
-          date: item.date,
-        },
-      ]),
-    );
+    return new Map(parsedMetadata.map((item) => [item.fileName, item]));
   } catch (error) {
     if ((error as NodeJS.ErrnoException).code === "ENOENT") {
       return new Map<string, AssetMetadataItem>();
@@ -438,7 +430,10 @@ async function readFolder(
           ? getAssetPublicSrc(relativeSegments, entry.name)
           : undefined,
       kind,
-      ...metadata,
+      title: metadata.title,
+      description: metadata.description,
+      date: metadata.date,
+      category: metadata.category,
       ...(displayedDimensions ?? null),
     });
   }
@@ -460,22 +455,6 @@ async function getAssetTreeUncached() {
 
 export const getAssetTree = cache(getAssetTreeUncached);
 
-export function findFolderByPath(root: AssetFolder, pathSegments: string[]) {
-  let current: AssetFolder = root;
-
-  for (const segment of pathSegments) {
-    const next = current.folders.find((folder) => folder.name === segment);
-
-    if (!next) {
-      return null;
-    }
-
-    current = next;
-  }
-
-  return current;
-}
-
 function collectFilesFromFolder(folder: AssetFolder): AssetFile[] {
   const childFiles = folder.folders.flatMap(collectFilesFromFolder);
 
@@ -484,10 +463,12 @@ function collectFilesFromFolder(folder: AssetFolder): AssetFile[] {
   );
 }
 
-export function getAssetsForPath(root: AssetFolder, pathSegments: string[]) {
-  const folder = findFolderByPath(root, pathSegments) ?? root;
+export async function getAssets(category?: AssetCategory) {
+  const assets = collectFilesFromFolder(await getAssetTree());
 
-  return collectFilesFromFolder(folder);
+  return category
+    ? assets.filter((asset) => asset.category === category)
+    : assets;
 }
 
 export function collectFolderPaths(

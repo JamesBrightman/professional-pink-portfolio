@@ -1,217 +1,260 @@
 [
   {
     "fileName": "IMG_8497.webp",
-    "description": "Animal Set",
-    "date": "2026-03-15"
+    "title": "Animal Set",
+    "date": "2026-03-15",
+    "category": "personal"
   },
   {
     "fileName": "IMG_4022.webp",
-    "description": "Pink Birthday Dress",
-    "date": "2025-08-01"
+    "title": "Pink Birthday Dress",
+    "date": "2025-08-01",
+    "category": "personal"
   },
   {
     "fileName": "IMG_4223.webp",
-    "description": "Pink Birthday Dress",
-    "date": "2025-08-01"
+    "title": "Pink Birthday Dress",
+    "date": "2025-08-01",
+    "category": "personal"
   },
   {
     "fileName": "13thapril2025.webp",
-    "description": "Tulle Chaps Set",
-    "date": "2025-04-13"
+    "title": "Tulle Chaps Set",
+    "date": "2025-04-13",
+    "category": "personal"
   },
   {
     "fileName": "11thapril2025.webp",
-    "description": "Gagachella Bridal Dress + Mask",
-    "date": "2025-04-11"
+    "title": "Gagachella Bridal Dress + Mask",
+    "date": "2025-04-11",
+    "category": "personal"
   },
   {
     "fileName": "20thsep2024.webp",
-    "description": "Dress (Reworked) with Matching Bag + Gloves",
-    "date": "2024-09-20"
+    "title": "Dress (Reworked) with Matching Bag + Gloves",
+    "date": "2024-09-20",
+    "category": "personal"
   },
   {
     "fileName": "21stsep2024.webp",
-    "description": "Dress (Reworked)",
-    "date": "2024-09-20"
+    "title": "Dress (Reworked)",
+    "date": "2024-09-20",
+    "category": "personal"
   },
   {
     "fileName": "31staug2024.webp",
-    "description": "Patch Upcycled Set",
-    "date": "2024-09-06"
+    "title": "Patch Upcycled Set",
+    "date": "2024-09-06",
+    "category": "personal"
   },
   {
     "fileName": "6thsep2024.webp",
-    "description": "Patch Upcycled Set",
-    "date": "2024-09-06"
+    "title": "Patch Upcycled Set",
+    "date": "2024-09-06",
+    "category": "personal"
   },
   {
     "fileName": "20thjuly2024.webp",
-    "description": "Feather Skirt (Reworked)",
-    "date": "2024-07-20"
+    "title": "Feather Skirt (Reworked)",
+    "date": "2024-07-20",
+    "category": "personal"
   },
   {
     "fileName": "17thjuly2024.webp",
-    "description": "Anime Meg Dress",
-    "date": "2024-07-17"
+    "title": "Anime Meg Dress",
+    "date": "2024-07-17",
+    "category": "personal"
   },
   {
     "fileName": "27thjun2024.webp",
-    "description": "Gaga Jazz Replica Dress",
-    "date": "2024-06-27"
+    "title": "Gaga Jazz Replica Dress",
+    "date": "2024-06-27",
+    "category": "personal"
   },
   {
     "fileName": "27thjune2024.webp",
-    "description": "Gaga Jazz Replica Dress",
-    "date": "2024-06-27"
+    "title": "Gaga Jazz Replica Dress",
+    "date": "2024-06-27",
+    "category": "personal"
   },
   {
     "fileName": "26thjun2024.webp",
-    "description": "Vegas Bride",
-    "date": "2024-06-26"
+    "title": "Vegas Bride",
+    "date": "2024-06-26",
+    "category": "personal"
   },
   {
     "fileName": "26thjune2024.webp",
-    "description": "Vegas Bride",
-    "date": "2024-06-24"
+    "title": "Vegas Bride",
+    "date": "2024-06-24",
+    "category": "personal"
   },
   {
     "fileName": "19thjune2024.webp",
-    "description": "Veil WIP",
-    "date": "2024-06-19"
+    "title": "Veil WIP",
+    "date": "2024-06-19",
+    "category": "personal"
   },
   {
     "fileName": "27thapril2024.webp",
-    "description": "Hello Kitty Garter",
-    "date": "2024-04-27"
+    "title": "Hello Kitty Garter",
+    "date": "2024-04-27",
+    "category": "personal"
   },
   {
     "fileName": "12april2024.webp",
-    "description": "Engagement Dress",
-    "date": "2024-04-12"
+    "title": "Engagement Dress",
+    "date": "2024-04-12",
+    "category": "personal"
   },
   {
     "fileName": "12thapril2024.webp",
-    "description": "Engagement Dress",
-    "date": "2024-04-12"
+    "title": "Engagement Dress",
+    "date": "2024-04-12",
+    "category": "personal"
   },
   {
     "fileName": "1stapril2024.webp",
-    "description": "Bow Skirt",
-    "date": "2024-04-01"
+    "title": "Bow Skirt",
+    "date": "2024-04-01",
+    "category": "personal"
   },
   {
     "fileName": "24thmarch2024.webp",
-    "description": "Floral Dress",
-    "date": "2024-03-24"
+    "title": "Floral Dress",
+    "date": "2024-03-24",
+    "category": "personal"
   },
   {
     "fileName": "29thmarch2024.webp",
-    "description": "Hello Kitty Crop",
-    "date": "2023-03-29"
+    "title": "Hello Kitty Crop",
+    "date": "2023-03-29",
+    "category": "personal"
   },
   {
     "fileName": "whatever-heart-pink-embroidered-patch-jacket-sew-on-patches.webp",
-    "description": "Whatever Patch",
-    "date": "2021-09-02"
+    "title": "Whatever Patch",
+    "date": "2021-09-02",
+    "category": "personal"
   },
   {
     "fileName": "frilly-lace-handmade-garters-lingerie-ribbon-bow.webp",
-    "description": "Garters",
-    "date": "2021-01-09"
+    "title": "Garters",
+    "date": "2021-01-09",
+    "category": "personal"
   },
   {
     "fileName": "kawaii-white-and-pink-chain-bows-y2k-pastel-ankle-socks.webp",
-    "description": "Socks",
-    "date": "2020-11-26"
+    "title": "Socks",
+    "date": "2020-11-26",
+    "category": "personal"
   },
   {
     "fileName": "rainbow-wrap-around-kawaii-skirt.webp",
-    "description": "Skirt",
-    "date": "2020-10-30"
+    "title": "Skirt",
+    "date": "2020-10-30",
+    "category": "personal"
   },
   {
     "fileName": "boybye1.webp",
-    "description": "Boy Bye Patches",
-    "date": "2021-05-31"
+    "title": "Boy Bye Patches",
+    "date": "2021-05-31",
+    "category": "personal"
   },
   {
     "fileName": "clock.webp",
-    "description": "Handmade Clock",
-    "date": "2025-07-20"
+    "title": "Handmade Clock",
+    "date": "2025-07-20",
+    "category": "personal"
   },
   {
     "fileName": "peachgems.mp4",
-    "description": "Rhinestoned Peach Corset",
-    "date": "2022-10-12"
+    "title": "Rhinestoned Peach Corset",
+    "date": "2022-10-12",
+    "category": "personal"
   },
   {
     "fileName": "thankunext.webp",
-    "description": "Thank U Next Patch",
-    "date": "2021-12-29"
+    "title": "Thank U Next Patch",
+    "date": "2021-12-29",
+    "category": "personal"
   },
   {
     "fileName": "icyearmuffs.mp4",
-    "description": "Icy Earmuffs",
-    "date": "2021-11-23"
+    "title": "Icy Earmuffs",
+    "date": "2021-11-23",
+    "category": "personal"
   },
   {
     "fileName": "gagapatch.mp4",
-    "description": "Lady Gaga Patch",
-    "date": "2021-12-07"
+    "title": "Lady Gaga Patch",
+    "date": "2021-12-07",
+    "category": "personal"
   },
   {
     "fileName": "IMG_5078.webp",
-    "description": "Able Sisters Heart Apron",
-    "date": "2022-03-24"
+    "title": "Able Sisters Heart Apron",
+    "date": "2022-03-24",
+    "category": "personal"
   },
   {
     "fileName": "29dec21.webp",
-    "description": "The Weeknd Patch",
-    "date": "2021-12-29"
+    "title": "The Weeknd Patch",
+    "date": "2021-12-29",
+    "category": "personal"
   },
   {
     "fileName": "3dec21.webp",
-    "description": "Flower Power Patch",
-    "date": "2021-12-03"
+    "title": "Flower Power Patch",
+    "date": "2021-12-03",
+    "category": "personal"
   },
   {
     "fileName": "6jan22.webp",
-    "description": "Doja Magical Girl Wand Patch",
-    "date": "2022-01-06"
+    "title": "Doja Magical Girl Wand Patch",
+    "date": "2022-01-06",
+    "category": "personal"
   },
   {
     "fileName": "19dec21.webp",
-    "description": "House of Gucci Patch",
-    "date": "2021-12-19"
+    "title": "House of Gucci Patch",
+    "date": "2021-12-19",
+    "category": "personal"
   },
   {
     "fileName": "IMG_3899.webp",
-    "description": "Socks",
-    "date": "2021-01-08"
+    "title": "Socks",
+    "date": "2021-01-08",
+    "category": "personal"
   },
   {
     "fileName": "daisy.webp",
-    "description": "Faux Fur Bolero",
-    "date": "2025-11-28"
+    "title": "Faux Fur Bolero",
+    "date": "2025-11-28",
+    "category": "personal"
   },
   {
     "fileName": "bolero.mp4",
-    "description": "Faux Fur Bolero",
-    "date": "2025-11-28"
+    "title": "Faux Fur Bolero",
+    "date": "2025-11-28",
+    "category": "personal"
   },
   {
     "fileName": "navy set.webp",
-    "description": "Navy Dress, Skirt + Garter Set",
-    "date": "2026-05-17"
+    "title": "Navy Dress, Skirt + Garter Set",
+    "date": "2026-05-17",
+    "category": "personal"
   },
   {
     "fileName": "zebra top.mp4",
-    "description": "Zebra Halter Top",
-    "date": "2026-08-28"
+    "title": "Zebra Halter Top",
+    "date": "2026-08-28",
+    "category": "personal"
   },
   {
     "fileName": "zebra halter.webp",
-    "description": "Zebra Halter Top",
-    "date": "2026-08-28"
+    "title": "Zebra Halter Top",
+    "date": "2026-08-28",
+    "category": "personal"
   }
 ]

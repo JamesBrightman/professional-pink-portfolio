@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { GoogleTagManager } from "@/components/analytics/GoogleTagManager";
+import { SocialDock } from "@/components/SocialDock";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -19,11 +20,12 @@ export default function RootLayout({
       suppressHydrationWarning
     >
       <body
-        className="flex h-dvh min-h-dvh overflow-hidden flex-col bg-[#FFA4FA] text-[#121826]"
+        className="flex h-dvh min-h-dvh overflow-hidden flex-col bg-background text-foreground"
         suppressHydrationWarning
       >
         <GoogleTagManager />
         <div className="flex min-h-0 flex-1 flex-col">{children}</div>
+        <SocialDock />
       </body>
     </html>
   );

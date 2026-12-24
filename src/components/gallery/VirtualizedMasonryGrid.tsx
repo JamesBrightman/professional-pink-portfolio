@@ -32,6 +32,7 @@ export function VirtualizedMasonryGrid({
           width: calc(100% - ${MASONRY_EDGE_PADDING * 2}px);
           max-width: calc(100% - ${MASONRY_EDGE_PADDING * 2}px);
           margin-left: ${MASONRY_EDGE_PADDING}px;
+          margin-bottom: 5rem;
           overflow: visible !important;
         }
       `}</style>

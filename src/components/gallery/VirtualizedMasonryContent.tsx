@@ -3,6 +3,7 @@ import { useCallback, useMemo } from "react";
 import {
   CellMeasurer,
   CellMeasurerCache,
+  createMasonryCellPositioner,
   Masonry,
   type MasonryCellProps,
 } from "react-virtualized";
@@ -11,14 +12,12 @@ import {
   MASONRY_GUTTER,
   MASONRY_OVERSCAN_PX,
 } from "@/components/gallery/galleryConstants";
-import { GalleryFooter } from "@/components/gallery/GalleryFooter";
 import {
   getAssetHeight,
   getAssetKey,
   getColumnCount,
   getColumnWidth,
 } from "@/components/gallery/galleryUtils";
-import { createFooterPositioner } from "@/components/gallery/masonryPositioning";
 import { MasonryMediaCard } from "@/components/gallery/MasonryMediaCard";
 import type { VirtualizedMasonryContentProps } from "@/components/gallery/types";
 
@@ -32,8 +31,6 @@ export function VirtualizedMasonryContent({
     () => assets.map((asset, index) => getAssetKey(asset, index)),
     [assets],
   );
-  const footerIndex = assets.length;
-  const cellCount = assets.length + 1;
   const contentWidth = useMemo(
     () => Math.max(0, width - MASONRY_EDGE_PADDING * 2),
     [width],
@@ -59,37 +56,17 @@ export function VirtualizedMasonryContent({
   );
   const positioner = useMemo(
     () =>
-      createFooterPositioner({
+      createMasonryCellPositioner({
         cellMeasurerCache: cache,
         columnCount,
         columnWidth,
-        footerIndex,
         spacer: MASONRY_GUTTER,
       }),
-    [cache, columnCount, columnWidth, footerIndex],
+    [cache, columnCount, columnWidth],
   );
 
   const cellRenderer = useCallback(
     ({ index, key, parent, style }: MasonryCellProps) => {
-      if (index === footerIndex) {
-        return (
-          <CellMeasurer cache={cache} index={index} key={key} parent={parent}>
-            {({ registerChild }) => (
-              <div
-                ref={registerChild}
-                style={{
-                  ...style,
-                  marginLeft: -MASONRY_EDGE_PADDING,
-                  width,
-                }}
-              >
-                <GalleryFooter />
-              </div>
-            )}
-          </CellMeasurer>
-        );
-      }
-
       const asset = assets[index];
 
       if (!asset) {
@@ -119,7 +96,7 @@ export function VirtualizedMasonryContent({
         </CellMeasurer>
       );
     },
-    [assets, cache, columnWidth, footerIndex, onOpen, width],
+    [assets, cache, columnWidth, onOpen],
   );
 
   return (
@@ -127,12 +104,12 @@ export function VirtualizedMasonryContent({
       autoHeight={false}
       className="masonry-scroll-shell"
       key={`${width}-${contentWidth}-${columnCount}-${columnWidth}`}
-      cellCount={cellCount}
+      cellCount={assets.length}
       cellMeasurerCache={cache}
       cellPositioner={positioner}
       cellRenderer={cellRenderer}
       height={height}
-      keyMapper={(index) => assetKeys[index] ?? "gallery-footer"}
+      keyMapper={(index) => assetKeys[index] ?? index}
       overscanByPixels={MASONRY_OVERSCAN_PX}
       style={{
         boxSizing: "border-box",

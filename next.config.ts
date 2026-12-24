@@ -1,10 +1,8 @@
 import type { NextConfig } from "next";
 
-const repoName = "professional-pink-portfolio";
 const isStaticExport = process.env.STATIC_EXPORT === "true";
-const useRepoSubpath = process.env.GITHUB_PAGES_REPO_SUBPATH === "true";
-const repoBasePath = `/${repoName}`;
-const staticBasePath = useRepoSubpath ? repoBasePath : "";
+// Set by the deploy workflow: the repo path on github.io, or empty on a custom domain.
+const staticBasePath = process.env.PAGES_BASE_PATH ?? "";
 
 const nextConfig: NextConfig = {
   reactCompiler: true,

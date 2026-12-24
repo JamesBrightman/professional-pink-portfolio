@@ -67,6 +67,12 @@ The app is built as a static export, so content is managed in the repository rat
 - `npm run optimize:new-images`
   Converts remaining `.png`, `.jpg`, and `.jpeg` images in `public/assets` to `.webp`, creates matching thumbnails, and updates the relevant `data.json` entries. Video files are skipped.
 
+- `npm run optimize:large-images -- --dry-run`
+  Lists still `.webp` images in `public/assets` larger than 2400px that would be downsized.
+
+- `npm run optimize:large-images`
+  Downsizes those images in place, using the same WebP settings as the conversion workflow.
+
 ## Analytics
 
 The site is set up for Google Tag Manager and stays disabled unless a container ID is present.
@@ -91,10 +97,19 @@ Notes:
 ### Add a New Asset Manually
 
 1. Add the full-size file to the correct folder under `public/assets/...`.
-2. Add or update the matching entry in that folder's `data.json`.
+2. Add or update the matching entry in that folder's `data.json`:
+   - `title`: shown on hover and full screen
+   - `category`: `professional` or `personal`, which decides the menu page it appears on
+   - `date`: `YYYY-MM-DD`, newest first
+   - `description` (optional): write-up shown full screen; use `\n` for a new line
 3. If the file is already a `.webp`, run `npm run thumbnails` to generate the grid thumbnail if needed.
 4. If the file is a `.png`, `.jpg`, or `.jpeg`, run `npm run optimize:new-images`.
-5. Run `npm run build` to verify the portfolio still builds cleanly.
+5. Run `npm run optimize:large-images` to downsize anything larger than the site needs.
+6. Run `npm run build` to verify the portfolio still builds cleanly.
+
+### Replace the CV
+
+The "Download CV" buttons serve `public/cv.pdf`. It is a placeholder; overwrite that file with the real one.
 
 ### Convert Newly Added JPG/PNG Images
 
@@ -154,6 +169,8 @@ On pushes to `main`, the workflow:
 3. runs `npm run build:pages`
 4. uploads `out/` as the Pages artifact
 5. deploys the static export to GitHub Pages
+
+The build reads its base path from the repo's Pages settings, so after adding or changing the custom domain, re-run the workflow.
 
 ## Static Export Notes
 

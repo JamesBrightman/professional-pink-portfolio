@@ -1,167 +1,200 @@
 [
   {
     "fileName": "7thjuly2025.webp",
-    "description": "Mayhem - Oil",
-    "date": "2025-07-07"
+    "title": "Mayhem - Oil",
+    "date": "2025-07-07",
+    "category": "personal"
   },
   {
     "fileName": "21stapril2024.webp",
-    "description": "Step - Watercolour",
-    "date": "2024-04-21"
+    "title": "Step - Watercolour",
+    "date": "2024-04-21",
+    "category": "personal"
   },
   {
     "fileName": "slut.webp",
-    "description": "Slut - Watercolour",
-    "date": "2024-01-03"
+    "title": "Slut - Watercolour",
+    "date": "2024-01-03",
+    "category": "personal"
   },
   {
     "fileName": "artpop-collage-1.webp",
-    "description": "ARTPOP I - Collage",
-    "date": "2023-05-09"
+    "title": "ARTPOP I - Collage",
+    "date": "2023-05-09",
+    "category": "personal"
   },
   {
     "fileName": "artpop-collage-2.webp",
-    "description": "ARTPOP II - Collage",
-    "date": "2023-05-09"
+    "title": "ARTPOP II - Collage",
+    "date": "2023-05-09",
+    "category": "personal"
   },
   {
     "fileName": "collgaging.webp",
-    "description": "Collage Process",
-    "date": "2023-05-09"
+    "title": "Collage Process",
+    "date": "2023-05-09",
+    "category": "personal"
   },
   {
     "fileName": "2ndmarch2015.webp",
-    "description": "Marina - Pencil",
-    "date": "2015-03-20"
+    "title": "Marina - Pencil",
+    "date": "2015-03-20",
+    "category": "personal"
   },
   {
     "fileName": "5thmay2015.webp",
-    "description": "Fruit - Oil",
-    "date": "2015-05-05"
+    "title": "Fruit - Oil",
+    "date": "2015-05-05",
+    "category": "personal"
   },
   {
     "fileName": "8may2015.webp",
-    "description": "Fruit Set - Oil",
-    "date": "2015-05-08"
+    "title": "Fruit Set - Oil",
+    "date": "2015-05-08",
+    "category": "personal"
   },
   {
     "fileName": "8thjuly2015.webp",
-    "description": "Courtney - Pencil",
-    "date": "2015-07-08"
+    "title": "Courtney - Pencil",
+    "date": "2015-07-08",
+    "category": "personal"
   },
   {
     "fileName": "10thaug2015.webp",
-    "description": "Scissor Mural",
-    "date": "2015-08-10"
+    "title": "Scissor Mural",
+    "date": "2015-08-10",
+    "category": "personal"
   },
   {
     "fileName": "17thapril2015.webp",
-    "description": "Scissor Sketches",
-    "date": "2015-04-17"
+    "title": "Scissor Sketches",
+    "date": "2015-04-17",
+    "category": "personal"
   },
   {
     "fileName": "29thapril2015.webp",
-    "description": "Fruit Practice - Acrylic",
-    "date": "2015-04-29"
+    "title": "Fruit Practice - Acrylic",
+    "date": "2015-04-29",
+    "category": "personal"
   },
   {
     "fileName": "nails 15thdec2014.webp",
-    "description": "Nails - Acrylic",
-    "date": "2014-12-15"
+    "title": "Nails - Acrylic",
+    "date": "2014-12-15",
+    "category": "personal"
   },
   {
     "fileName": "IMG_8986.webp",
-    "description": "Shoes - Oil",
-    "date": "2025-11-03"
+    "title": "Shoes - Oil",
+    "date": "2025-11-03",
+    "category": "personal"
   },
   {
     "fileName": "IMG_7662.webp",
-    "description": "Test Sketch - Pen",
-    "date": "2026-01-28"
+    "title": "Test Sketch - Pen",
+    "date": "2026-01-28",
+    "category": "personal"
   },
   {
     "fileName": "Shoes-Oil-Process_18thoct25.webp",
-    "description": "Shoes WIP",
-    "date": "2025-10-18"
+    "title": "Shoes WIP",
+    "date": "2025-10-18",
+    "category": "personal"
   },
   {
     "fileName": "flowermural.webp",
-    "description": "Flower Mural",
-    "date": "2022-10-29"
+    "title": "Flower Mural",
+    "date": "2022-10-29",
+    "category": "personal"
   },
   {
     "fileName": "flowermural.mp4",
-    "description": "Flower Mural",
-    "date": "2022-10-29"
+    "title": "Flower Mural",
+    "date": "2022-10-29",
+    "category": "personal"
   },
   {
     "fileName": "10sep2018.webp",
-    "description": "Beyoncé - Denim",
-    "date": "2018-09-10"
+    "title": "Beyoncé - Denim",
+    "date": "2018-09-10",
+    "category": "personal"
   },
   {
     "fileName": "IMG_2584.webp",
-    "description": "Amy - Denim",
-    "date": "2018-09-10"
+    "title": "Amy - Denim",
+    "date": "2018-09-10",
+    "category": "personal"
   },
   {
     "fileName": "aug2018.webp",
-    "description": "Kali - Denim",
-    "date": "2018-08-10"
+    "title": "Kali - Denim",
+    "date": "2018-08-10",
+    "category": "personal"
   },
   {
     "fileName": "amy-painting.webp",
-    "description": "Amy - Denim",
-    "date": "2018-09-10"
+    "title": "Amy - Denim",
+    "date": "2018-09-10",
+    "category": "personal"
   },
   {
     "fileName": "10jan2015.webp",
-    "description": "Eye Study - Acrylic",
-    "date": "2015-02-10"
+    "title": "Eye Study - Acrylic",
+    "date": "2015-02-10",
+    "category": "personal"
   },
   {
     "fileName": "15jan2016.webp",
-    "description": "Lana Sketches - Pen",
-    "date": "2016-01-15"
+    "title": "Lana Sketches - Pen",
+    "date": "2016-01-15",
+    "category": "personal"
   },
   {
     "fileName": "10jan2016.webp",
-    "description": "Drag Sketches - Mixed Mediums",
-    "date": "2016-01-10"
+    "title": "Drag Sketches - Mixed Mediums",
+    "date": "2016-01-10",
+    "category": "personal"
   },
   {
     "fileName": "Gaga in Pink.webp",
-    "description": "Gaga in Pink - Collage",
-    "date": "2026-05-10"
+    "title": "Gaga in Pink - Collage",
+    "date": "2026-05-10",
+    "category": "personal"
   },
   {
     "fileName": "gaga in pink process.mp4",
-    "description": "Gaga in Pink - Collage Process",
-    "date": "2026-05-09"
+    "title": "Gaga in Pink - Collage Process",
+    "date": "2026-05-09",
+    "category": "personal"
   },
   {
     "fileName": "doja collage v3.webp",
-    "description": "Doja Vie - Collage",
-    "date": "2026-05-22"
+    "title": "Doja Vie - Collage",
+    "date": "2026-05-22",
+    "category": "personal"
   },
   {
     "fileName": "mwah.webp",
-    "description": "Mwah! - Acrylic",
-    "date": "2026-09-10"
+    "title": "Mwah! - Acrylic",
+    "date": "2026-09-10",
+    "category": "personal"
   },
   {
     "fileName": "Carousel4.mp4",
-    "description": "Prints & Paints - Mixed Media",
-    "date": "2026-09-20"
+    "title": "Prints & Paints - Mixed Media",
+    "date": "2026-09-20",
+    "category": "personal"
   },
   {
-    "fileName": "daffodils painting.jpg",
-    "description": "Daffodils - Watercolour + Pen",
-    "date": "2026-10-25"
+    "fileName": "daffodils painting.webp",
+    "title": "Daffodils - Watercolour + Pen",
+    "date": "2026-10-25",
+    "category": "personal"
   },
   {
     "fileName": "Countess paint.mp4",
-    "description": "Countess - Watercolour + Pen",
-    "date": "2026-11-02"
+    "title": "Countess - Watercolour + Pen",
+    "date": "2026-11-02",
+    "category": "personal"
   }
 ]

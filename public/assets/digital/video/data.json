@@ -1,97 +1,116 @@
 [
   {
-    "fileName": "Bootsxindiyah-announce-31082022.mov",
-    "description": "Boots X Indiyah Partnership Twitter Launch",
-    "date": "2022-08-31"
+    "fileName": "Bootsxindiyah-announce-31082022.mp4",
+    "title": "Boots X Indiyah Partnership Twitter Launch",
+    "date": "2022-08-31",
+    "category": "professional"
   },
   {
     "fileName": "PeachCorset-20jul22.mp4",
-    "description": "Princess Peach Corset Process TikTok",
-    "date": "2022-07-20"
+    "title": "Princess Peach Corset Process TikTok",
+    "date": "2022-07-20",
+    "category": "personal"
   },
   {
     "fileName": "HK-wig-9dec22.mp4",
-    "description": "Hello Kitty Tattoo Wig TikTok",
-    "date": "2022-12-09"
+    "title": "Hello Kitty Tattoo Wig TikTok",
+    "date": "2022-12-09",
+    "category": "personal"
   },
   {
     "fileName": "HK-garter-27apr24.mp4",
-    "description": "Hello Kitty Garter Process TikTok",
-    "date": "2024-04-27"
+    "title": "Hello Kitty Garter Process TikTok",
+    "date": "2024-04-27",
+    "category": "personal"
   },
   {
     "fileName": "VA40th.mp4",
-    "description": "Uniforms - Virgin Atlantic",
-    "date": "2024-06-06"
+    "title": "Uniforms - Virgin Atlantic",
+    "date": "2024-06-06",
+    "category": "professional"
   },
   {
     "fileName": "17thjuly24.mp4",
-    "description": "Anime Makeup TikTok - Inspo @sunnybunnycupcake",
-    "date": "2024-07-17"
+    "title": "Anime Makeup TikTok - Inspo @sunnybunnycupcake",
+    "date": "2024-07-17",
+    "category": "personal"
   },
   {
     "fileName": "21stsep24.mp4",
-    "description": "Reworking Dress TikTok",
-    "date": "2024-09-21"
+    "title": "Reworking Dress TikTok",
+    "date": "2024-09-21",
+    "category": "personal"
   },
   {
     "fileName": "beybag.mp4",
-    "description": "Beyoncé Bag TikTok",
-    "date": "2023-05-16"
+    "title": "Beyoncé Bag TikTok",
+    "date": "2023-05-16",
+    "category": "personal"
   },
   {
-    "fileName": "VAFood.mov",
-    "description": "Mile High Tea - Virgin Atlantic",
-    "date": "2024-10-02"
+    "fileName": "VAFood.mp4",
+    "title": "Mile High Tea - Virgin Atlantic",
+    "date": "2024-10-02",
+    "category": "professional"
   },
   {
     "fileName": "curtains.mp4",
-    "description": "Curtains TikTok",
-    "date": "2026-01-27"
+    "title": "Curtains TikTok",
+    "date": "2026-01-27",
+    "category": "personal"
   },
   {
     "fileName": "bagcharms.mp4",
-    "description": "Bag Charms TikTok",
-    "date": "2025-12-15"
+    "title": "Bag Charms TikTok",
+    "date": "2025-12-15",
+    "category": "personal"
   },
   {
     "fileName": "snaptik_7550012680967294230_v3.mp4",
-    "description": "Skeleton Makeup TikTok",
-    "date": "2025-09-14"
+    "title": "Skeleton Makeup TikTok",
+    "date": "2025-09-14",
+    "category": "personal"
   },
   {
     "fileName": "9jan2023.mp4",
-    "description": "Partnership Announcement - Boots X Love Island",
-    "date": "2023-01-09"
+    "title": "Partnership Announcement - Boots X Love Island",
+    "date": "2023-01-09",
+    "category": "professional"
   },
   {
     "fileName": "13nov2022.mp4",
-    "description": "Max Balegde Goes To Work - Boots",
-    "date": "2022-11-13"
+    "title": "Max Balegde Goes To Work - Boots",
+    "date": "2022-11-13",
+    "category": "professional"
   },
   {
     "fileName": "14feb2023.mp4",
-    "description": "Glossy Talks: Valentine BSL - Boots X Indiyah",
-    "date": "2023-02-14"
+    "title": "Glossy Talks: Valentine BSL - Boots X Indiyah",
+    "date": "2023-02-14",
+    "category": "professional"
   },
   {
     "fileName": "21jul2022.mp4",
-    "description": "Davide Does Eyeliner - Boots X Love Island",
-    "date": "2022-07-21"
+    "title": "Davide Does Eyeliner - Boots X Love Island",
+    "date": "2022-07-21",
+    "category": "professional"
   },
   {
     "fileName": "23sep2022.mp4",
-    "description": "Bag Makeover - Boots",
-    "date": "2022-09-23"
+    "title": "Bag Makeover - Boots",
+    "date": "2022-09-23",
+    "category": "professional"
   },
   {
     "fileName": "VA Paid Seoul.mp4",
-    "description": "Heart + Seoul - Virgin Atlantic",
-    "date": "2026-07-10"
+    "title": "Heart + Seoul - Virgin Atlantic",
+    "date": "2026-07-10",
+    "category": "professional"
   },
   {
     "fileName": "PHUKET Letters V3-lowres.mp4",
-    "description": "Phuket - Virgin Atlantic",
-    "date": "2026-11-23"
+    "title": "Phuket - Virgin Atlantic",
+    "date": "2026-11-23",
+    "category": "professional"
   }
 ]

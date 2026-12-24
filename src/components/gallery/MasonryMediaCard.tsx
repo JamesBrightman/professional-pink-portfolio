@@ -33,7 +33,7 @@ export function MasonryMediaCard({ asset, onOpen }: MasonryMediaCardProps) {
     <button
       type="button"
       onClick={() => onOpen(asset)}
-      className="group relative box-border block w-full appearance-none overflow-hidden rounded-[18px] border border-white/55 bg-white p-0 text-left shadow-[0_10px_30px_rgba(15,23,42,0.08)]"
+      className="group relative box-border block w-full appearance-none overflow-hidden rounded-[18px] border-2 border-brand bg-white p-0 text-left shadow-[0_10px_30px_rgba(15,23,42,0.08)]"
     >
       {asset.kind === "video" ? (
         <div
@@ -58,7 +58,7 @@ export function MasonryMediaCard({ asset, onOpen }: MasonryMediaCardProps) {
       ) : (
         <img
           src={asset.thumbnailSrc ?? asset.src}
-          alt={asset.name}
+          alt={asset.title}
           loading="lazy"
           decoding="async"
           width={asset.width}
@@ -71,9 +71,7 @@ export function MasonryMediaCard({ asset, onOpen }: MasonryMediaCardProps) {
           <p className="text-sm font-semibold tracking-tight">
             {formatAssetYear(asset.date)}
           </p>
-          <p className="mt-1 text-sm leading-5 text-white/90">
-            {asset.description}
-          </p>
+          <p className="mt-1 text-sm leading-5 text-white/90">{asset.title}</p>
         </div>
       </div>
     </button>

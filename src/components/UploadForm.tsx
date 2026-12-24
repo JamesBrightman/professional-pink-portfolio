@@ -7,6 +7,7 @@ import type {
   ImageBitmapWithOrientationOptions,
   UploadFormProps,
 } from "@/components/upload/types";
+import type { AssetCategory } from "@/lib/assets";
 const localUploadHelperUrl =
   process.env.NEXT_PUBLIC_LOCAL_UPLOAD_HELPER_URL ?? "";
 const THUMBNAIL_MAX_WIDTH = 420;
@@ -276,21 +277,25 @@ export function UploadForm({ folderOptions }: UploadFormProps) {
     const formData = new FormData(form);
     const folderValue = formData.get("folder");
     const dateValue = formData.get("date");
+    const titleValue = formData.get("title");
     const descriptionValue = formData.get("description");
+    const categoryValue = formData.get("category");
     const fileValue = formData.get("file");
 
     if (
       typeof folderValue !== "string" ||
       typeof dateValue !== "string" ||
+      typeof titleValue !== "string" ||
       typeof descriptionValue !== "string" ||
+      (categoryValue !== "professional" && categoryValue !== "personal") ||
       !(fileValue instanceof File)
     ) {
       setError("Missing required fields.");
       return;
     }
 
-    if (!folderValue.trim() || !dateValue.trim() || !descriptionValue.trim()) {
-      setError("All fields are required.");
+    if (!folderValue.trim() || !dateValue.trim() || !titleValue.trim()) {
+      setError("Folder, date and title are required.");
       return;
     }
 
@@ -344,8 +349,10 @@ export function UploadForm({ folderOptions }: UploadFormProps) {
         (await readTextFile(assetDirectory, "data.json")) ?? "[]";
       const metadata = JSON.parse(metadataRaw) as Array<{
         fileName: string;
-        description: string;
+        title: string;
+        description?: string;
         date: string;
+        category: AssetCategory;
       }>;
 
       if (!Array.isArray(metadata)) {
@@ -368,8 +375,12 @@ export function UploadForm({ folderOptions }: UploadFormProps) {
 
       metadata.push({
         fileName: outputName,
-        description: descriptionValue.trim(),
+        title: titleValue.trim(),
+        ...(descriptionValue.trim()
+          ? { description: descriptionValue.trim() }
+          : {}),
         date: dateValue.trim(),
+        category: categoryValue,
       });
 
       await writeFile(
@@ -461,16 +472,39 @@ export function UploadForm({ folderOptions }: UploadFormProps) {
           </label>
 
           <label className="grid gap-2 text-sm font-medium text-[#121826]">
-            Description
+            Title
             <input
-              name="description"
+              name="title"
               type="text"
               required
-              placeholder="Short description"
+              placeholder="Shown on hover and full screen"
               className="rounded-md border border-[#d8e1ec] bg-white px-3 py-2 text-[#121826] outline-none transition placeholder:text-[#7a7f88] focus:border-[#c8d4e2]"
             />
           </label>
         </div>
+
+        <label className="grid gap-2 text-sm font-medium text-[#121826]">
+          Shown under
+          <select
+            name="category"
+            required
+            defaultValue="professional"
+            className="rounded-md border border-[#d8e1ec] bg-white px-3 py-2 text-[#121826] outline-none transition focus:border-[#c8d4e2]"
+          >
+            <option value="professional">Professional</option>
+            <option value="personal">Personal</option>
+          </select>
+        </label>
+
+        <label className="grid gap-2 text-sm font-medium text-[#121826]">
+          Description (optional)
+          <textarea
+            name="description"
+            rows={5}
+            placeholder="Write-up shown when the piece is open full screen"
+            className="rounded-md border border-[#d8e1ec] bg-white px-3 py-2 text-[#121826] outline-none transition placeholder:text-[#7a7f88] focus:border-[#c8d4e2]"
+          />
+        </label>
 
         {error ? (
           <div className="rounded-md border border-[#fecdd3] bg-[#fff1f2] px-4 py-3 text-sm text-[#9f1239]">

@@ -1,147 +1,176 @@
 [
   {
     "fileName": "DSC08612.webp",
-    "description": "Cape Town, South Africa",
-    "date": "2026-03-12"
+    "title": "Cape Town, South Africa",
+    "date": "2026-03-12",
+    "category": "personal"
   },
   {
     "fileName": "DSC08012.webp",
-    "description": "Cape Town, South Africa",
-    "date": "2026-03-09"
+    "title": "Cape Town, South Africa",
+    "date": "2026-03-09",
+    "category": "personal"
   },
   {
     "fileName": "DSC08474.webp",
-    "description": "Cape Town, South Africa",
-    "date": "2026-03-04"
+    "title": "Cape Town, South Africa",
+    "date": "2026-03-04",
+    "category": "personal"
   },
   {
     "fileName": "DSC07843.webp",
-    "description": "Las Vegas, USA",
-    "date": "2026-02-16"
+    "title": "Las Vegas, USA",
+    "date": "2026-02-16",
+    "category": "personal"
   },
   {
     "fileName": "DSC07309.webp",
-    "description": "Las Vegas, USA",
-    "date": "2026-02-13"
+    "title": "Las Vegas, USA",
+    "date": "2026-02-13",
+    "category": "personal"
   },
   {
     "fileName": "DSC07329.webp",
-    "description": "Las Vegas, USA",
-    "date": "2026-02-13"
+    "title": "Las Vegas, USA",
+    "date": "2026-02-13",
+    "category": "personal"
   },
   {
     "fileName": "NRG05104.webp",
-    "description": "Las Vegas, USA",
-    "date": "2024-12-02"
+    "title": "Las Vegas, USA",
+    "date": "2024-12-02",
+    "category": "personal"
   },
   {
     "fileName": "NRG06044.webp",
-    "description": "Las Vegas, USA",
-    "date": "2024-12-02"
+    "title": "Las Vegas, USA",
+    "date": "2024-12-02",
+    "category": "personal"
   },
   {
     "fileName": "NRG03142.webp",
-    "description": "San Francisco, USA",
-    "date": "2024-11-25"
+    "title": "San Francisco, USA",
+    "date": "2024-11-25",
+    "category": "personal"
   },
   {
     "fileName": "NRG07774.webp",
-    "description": "Los Angeles, USA",
-    "date": "2024-11-22"
+    "title": "Los Angeles, USA",
+    "date": "2024-11-22",
+    "category": "personal"
   },
   {
     "fileName": "NRG02065.webp",
-    "description": "Los Angeles, USA",
-    "date": "2024-11-19"
+    "title": "Los Angeles, USA",
+    "date": "2024-11-19",
+    "category": "personal"
   },
   {
     "fileName": "NRG02849.webp",
-    "description": "San Francisco, USA",
-    "date": "2024-10-15"
+    "title": "San Francisco, USA",
+    "date": "2024-10-15",
+    "category": "personal"
   },
   {
     "fileName": "NRG02856.webp",
-    "description": "San Francisco, USA",
-    "date": "2024-10-15"
+    "title": "San Francisco, USA",
+    "date": "2024-10-15",
+    "category": "personal"
   },
   {
     "fileName": "NRG00932.webp",
-    "description": "Hereford, UK",
-    "date": "2024-09-07"
+    "title": "Hereford, UK",
+    "date": "2024-09-07",
+    "category": "personal"
   },
   {
     "fileName": "DSC00059.webp",
-    "description": "New York City, USA",
-    "date": "2024-08-19"
+    "title": "New York City, USA",
+    "date": "2024-08-19",
+    "category": "personal"
   },
   {
     "fileName": "DSC00237.webp",
-    "description": "New York City, USA",
-    "date": "2024-07-29"
+    "title": "New York City, USA",
+    "date": "2024-07-29",
+    "category": "personal"
   },
   {
     "fileName": "DSC00269.webp",
-    "description": "New York City, USA",
-    "date": "2024-07-29"
+    "title": "New York City, USA",
+    "date": "2024-07-29",
+    "category": "personal"
   },
   {
     "fileName": "NRG03386.webp",
-    "description": "Tokyo, Japan",
-    "date": "2024-05-08"
+    "title": "Tokyo, Japan",
+    "date": "2024-05-08",
+    "category": "personal"
   },
   {
     "fileName": "NRG03155.webp",
-    "description": "Shanghai, China",
-    "date": "2024-05-06"
+    "title": "Shanghai, China",
+    "date": "2024-05-06",
+    "category": "personal"
   },
   {
     "fileName": "NRG02801.webp",
-    "description": "Shanghai, China",
-    "date": "2024-05-05"
+    "title": "Shanghai, China",
+    "date": "2024-05-05",
+    "category": "personal"
   },
   {
     "fileName": "2-2.webp",
-    "description": "Shanghai, China",
-    "date": "2024-05-03"
+    "title": "Shanghai, China",
+    "date": "2024-05-03",
+    "category": "personal"
   },
   {
     "fileName": "NRG03582.webp",
-    "description": "Killarney, Ireland",
-    "date": "2024-10-20"
+    "title": "Killarney, Ireland",
+    "date": "2024-10-20",
+    "category": "personal"
   },
   {
     "fileName": "NRG01129.webp",
-    "description": "Abergavenny, UK",
-    "date": "2024-10-07"
+    "title": "Abergavenny, UK",
+    "date": "2024-10-07",
+    "category": "personal"
   },
   {
     "fileName": "BPE02037.webp",
-    "description": "Los Angeles, USA",
-    "date": "2026-04-08"
+    "title": "Los Angeles, USA",
+    "date": "2026-04-08",
+    "category": "personal"
   },
   {
     "fileName": "BPE02121.webp",
-    "description": "Los Angeles, USA",
-    "date": "2026-04-08"
+    "title": "Los Angeles, USA",
+    "date": "2026-04-08",
+    "category": "personal"
   },
   {
     "fileName": "BPE00418.webp",
-    "description": "Seoul, South Korea",
-    "date": "2026-06-28"
+    "title": "Seoul, South Korea",
+    "date": "2026-06-28",
+    "category": "personal"
   },
   {
-    "fileName": "BPE02027 v2.jpg",
-    "description": "Seoul, South Korea",
-    "date": "2026-11-26"
+    "fileName": "BPE02027 v2.webp",
+    "title": "Seoul, South Korea",
+    "date": "2026-11-26",
+    "category": "personal"
   },
   {
-    "fileName": "BPE02306v2.jpg",
-    "description": "Seoul, South Korea",
-    "date": "2026-11-30"
+    "fileName": "BPE02306v2.webp",
+    "title": "Seoul, South Korea",
+    "date": "2026-11-30",
+    "category": "personal"
   },
   {
-    "fileName": "4tile v2.jpg",
-    "description": "Seoul, South Korea",
-    "date": "2026-11-29"
+    "fileName": "4tile v2.webp",
+    "title": "Seoul, South Korea",
+    "date": "2026-11-29",
+    "category": "personal"
   }
 ]

@@ -1,247 +1,296 @@
 [
   {
     "fileName": "digi drawing.webp",
-    "description": "Madonna Inn",
-    "date": "2025-06-18"
+    "title": "Madonna Inn",
+    "date": "2025-06-18",
+    "category": "personal"
   },
   {
     "fileName": "maurice ramen.webp",
-    "description": "Ramen Maurice",
-    "date": "2024-10-27"
+    "title": "Ramen Maurice",
+    "date": "2024-10-27",
+    "category": "personal"
   },
   {
     "fileName": "gaga-mickey.webp",
-    "description": "Gaga Animated Sketch",
-    "date": "2023-08-30"
+    "title": "Gaga Animated Sketch",
+    "date": "2023-08-30",
+    "category": "personal"
   },
   {
     "fileName": "bey unique collage.webp",
-    "description": "Unique Collage",
-    "date": "2023-05-09"
+    "title": "Unique Collage",
+    "date": "2023-05-09",
+    "category": "personal"
   },
   {
     "fileName": "selfie girlmirror.webp",
-    "description": "Selfie",
-    "date": "2022-04-21"
+    "title": "Selfie",
+    "date": "2022-04-21",
+    "category": "personal"
   },
   {
     "fileName": "gaga bafta.webp",
-    "description": "Gaga",
-    "date": "2022-03-28"
+    "title": "Gaga",
+    "date": "2022-03-28",
+    "category": "personal"
   },
   {
     "fileName": "clown doja.webp",
-    "description": "Doja Digi",
-    "date": "2022-02-16"
+    "title": "Doja Digi",
+    "date": "2022-02-16",
+    "category": "personal"
   },
   {
     "fileName": "gagajazz1.webp",
-    "description": "Gaga Digi Sketch",
-    "date": "2022-01-13"
+    "title": "Gaga Digi Sketch",
+    "date": "2022-01-13",
+    "category": "personal"
   },
   {
     "fileName": "ari purple print.webp",
-    "description": "Ariana Digi Sketch",
-    "date": "2021-12-27"
+    "title": "Ariana Digi Sketch",
+    "date": "2021-12-27",
+    "category": "personal"
   },
   {
     "fileName": "lnx print.webp",
-    "description": "LNX Digi Sketch",
-    "date": "2021-12-27"
+    "title": "LNX Digi Sketch",
+    "date": "2021-12-27",
+    "category": "personal"
   },
   {
     "fileName": "metga print.webp",
-    "description": "MET Gaga Digi Sketch",
-    "date": "2021-12-21"
+    "title": "MET Gaga Digi Sketch",
+    "date": "2021-12-21",
+    "category": "personal"
   },
   {
     "fileName": "zari.webp",
-    "description": "Zari Digi Sketch",
-    "date": "2021-12-18"
+    "title": "Zari Digi Sketch",
+    "date": "2021-12-18",
+    "category": "personal"
   },
   {
     "fileName": "positions1.webp",
-    "description": "Positions",
-    "date": "2021-03-29"
+    "title": "Positions",
+    "date": "2021-03-29",
+    "category": "personal"
   },
   {
     "fileName": "MADEWITHLOVE2.webp",
-    "description": "Made With Love",
-    "date": "2021-02-10"
+    "title": "Made With Love",
+    "date": "2021-02-10",
+    "category": "personal"
   },
   {
     "fileName": "drawings.webp",
-    "description": "big PINK pages illustrations",
-    "date": "2021-01-19"
+    "title": "big PINK pages illustrations",
+    "date": "2021-01-19",
+    "category": "personal"
   },
   {
     "fileName": "rainbow yellow.webp",
-    "description": "Socks",
-    "date": "2020-12-30"
+    "title": "Socks",
+    "date": "2020-12-30",
+    "category": "personal"
   },
   {
     "fileName": "cruella baddie.webp",
-    "description": "Baddie",
-    "date": "2020-10-07"
+    "title": "Baddie",
+    "date": "2020-10-07",
+    "category": "personal"
   },
   {
     "fileName": "gobble me alice.webp",
-    "description": "WAP Alice",
-    "date": "2020-09-22"
+    "title": "WAP Alice",
+    "date": "2020-09-22",
+    "category": "personal"
   },
   {
     "fileName": "gobble me swallow me.webp",
-    "description": "WAP Apples",
-    "date": "2020-09-22"
+    "title": "WAP Apples",
+    "date": "2020-09-22",
+    "category": "personal"
   },
   {
     "fileName": "BPB cherry draft.webp",
-    "description": "Fruit Draft",
-    "date": "2020-09-01"
+    "title": "Fruit Draft",
+    "date": "2020-09-01",
+    "category": "personal"
   },
   {
     "fileName": "love bites.webp",
-    "description": "Love Bites",
-    "date": "2020-06-22"
+    "title": "Love Bites",
+    "date": "2020-06-22",
+    "category": "personal"
   },
   {
     "fileName": "sundae girl.webp",
-    "description": "Sundae Girl",
-    "date": "2020-06-22"
+    "title": "Sundae Girl",
+    "date": "2020-06-22",
+    "category": "personal"
   },
   {
     "fileName": "not ur baby nvr will be.webp",
-    "description": "Not Ur Baby",
-    "date": "2020-04-17"
+    "title": "Not Ur Baby",
+    "date": "2020-04-17",
+    "category": "personal"
   },
   {
     "fileName": "supersunset.webp",
-    "description": "Super Sunset",
-    "date": "2018-11-01"
+    "title": "Super Sunset",
+    "date": "2018-11-01",
+    "category": "personal"
   },
   {
     "fileName": "BTW poster 12feb2017.webp",
-    "description": "Born This Way Animated Poster",
-    "date": "2017-02-12"
+    "title": "Born This Way Animated Poster",
+    "date": "2017-02-12",
+    "category": "personal"
   },
   {
     "fileName": "cake 28mar2018.webp",
-    "description": "Cake Animation",
-    "date": "2018-03-28"
+    "title": "Cake Animation",
+    "date": "2018-03-28",
+    "category": "personal"
   },
   {
     "fileName": "enigma 29dec2019.webp",
-    "description": "Enigma Animated Poster",
-    "date": "2019-12-29"
+    "title": "Enigma Animated Poster",
+    "date": "2019-12-29",
+    "category": "personal"
   },
   {
     "fileName": "John Wayne 10feb2017.webp",
-    "description": "John Wayne Animated Poster",
-    "date": "2017-02-10"
+    "title": "John Wayne Animated Poster",
+    "date": "2017-02-10",
+    "category": "personal"
   },
   {
     "fileName": "kali1 26jan2019.webp",
-    "description": "After The Storm Animated Poster",
-    "date": "2019-01-26"
+    "title": "After The Storm Animated Poster",
+    "date": "2019-01-26",
+    "category": "personal"
   },
   {
     "fileName": "Paparazzi 10feb2017.webp",
-    "description": "Paparazzi Animated Poster",
-    "date": "2017-02-10"
+    "title": "Paparazzi Animated Poster",
+    "date": "2017-02-10",
+    "category": "personal"
   },
   {
     "fileName": "twigs1 22apr2019.webp",
-    "description": "Magdalene Animated Poster",
-    "date": "2019-04-22"
+    "title": "Magdalene Animated Poster",
+    "date": "2019-04-22",
+    "category": "personal"
   },
   {
     "fileName": "tyrant 29oct2017.webp",
-    "description": "Tyrant Animation",
-    "date": "2017-10-29"
+    "title": "Tyrant Animation",
+    "date": "2017-10-29",
+    "category": "personal"
   },
   {
-    "fileName": "Animated-Makeup.gif",
-    "description": "Makeup Animation",
-    "date": "2026-04-10"
+    "fileName": "Animated-Makeup.webp",
+    "title": "Makeup Animation",
+    "date": "2026-04-10",
+    "category": "personal"
   },
   {
     "fileName": "Raja.webp",
-    "description": "LA Holiday Diary Animation",
-    "date": "2026-04-10"
+    "title": "LA Holiday Diary Animation",
+    "date": "2026-04-10",
+    "category": "personal"
   },
   {
     "fileName": "Food.webp",
-    "description": "LA Holiday Diary Animation",
-    "date": "2026-04-10"
+    "title": "LA Holiday Diary Animation",
+    "date": "2026-04-10",
+    "category": "personal"
   },
   {
     "fileName": "3dec2020.webp",
-    "description": "Socks",
-    "date": "2020-12-03"
+    "title": "Socks",
+    "date": "2020-12-03",
+    "category": "personal"
   },
   {
     "fileName": "13nov2020.webp",
-    "description": "Socks Banner",
-    "date": "2020-11-13"
+    "title": "Socks Banner",
+    "date": "2020-11-13",
+    "category": "personal"
   },
   {
     "fileName": "12dec21.webp",
-    "description": "Gaga Digi Sketch",
-    "date": "2021-12-21"
+    "title": "Gaga Digi Sketch",
+    "date": "2021-12-21",
+    "category": "personal"
   },
   {
     "fileName": "9dec17.webp",
-    "description": "Gaga",
-    "date": "2017-12-09"
+    "title": "Gaga",
+    "date": "2017-12-09",
+    "category": "personal"
   },
   {
     "fileName": "IMG_2838.webp",
-    "description": "God Is A Woman Sticker",
-    "date": "2018-12-06"
+    "title": "God Is A Woman Sticker",
+    "date": "2018-12-06",
+    "category": "personal"
   },
   {
     "fileName": "7feb2019.webp",
-    "description": "thank u, next",
-    "date": "2019-02-07"
+    "title": "thank u, next",
+    "date": "2019-02-07",
+    "category": "personal"
   },
   {
     "fileName": "12jan2018.webp",
-    "description": "After The Storm",
-    "date": "2018-01-12"
+    "title": "After The Storm",
+    "date": "2018-01-12",
+    "category": "personal"
   },
   {
     "fileName": "13sep2018.webp",
-    "description": "Mariners Apartment Complex Animated Artwork",
-    "date": "2018-09-13"
+    "title": "Mariners Apartment Complex Animated Artwork",
+    "date": "2018-09-13",
+    "category": "personal"
   },
   {
     "fileName": "16jun2019.webp",
-    "description": "La Diabla",
-    "date": "2019-06-16"
+    "title": "La Diabla",
+    "date": "2019-06-16",
+    "category": "personal"
   },
   {
     "fileName": "17dec2017.webp",
-    "description": "A Star Is Born Animated Poster",
-    "date": "2017-12-17"
+    "title": "A Star Is Born Animated Poster",
+    "date": "2017-12-17",
+    "category": "personal"
   },
   {
     "fileName": "maurice bento.webp",
-    "description": "Bento Maurice",
-    "date": "2026-05-04"
+    "title": "Bento Maurice",
+    "date": "2026-05-04",
+    "category": "personal"
   },
   {
-    "fileName": "slide-1.gif",
-    "description": "IG Animation",
-    "date": "2026-05-25"
+    "fileName": "slide-1.webp",
+    "title": "IG Animation",
+    "date": "2026-05-25",
+    "category": "personal"
   },
   {
     "fileName": "lift slide.mp4",
-    "description": "IG Animation",
-    "date": "2026-07-12"
+    "title": "IG Animation",
+    "date": "2026-07-12",
+    "category": "personal"
   },
   {
     "fileName": "lucille.webp",
-    "description": "The Seaward",
-    "date": "2026-08-17"
+    "title": "The Seaward",
+    "date": "2026-08-17",
+    "category": "personal"
   }
 ]

@@ -1,8 +1,9 @@
-import type { AssetFile, AssetFolder } from "@/lib/assets";
+import type { SitePage } from "@/components/nav/SiteNav";
+import type { AssetFile } from "@/lib/assets";
 
 export interface AssetGalleryProps {
-  tree: AssetFolder;
-  initialPath: string[];
+  assets: AssetFile[];
+  activePage: SitePage;
 }
 
 export interface MasonryMediaCardProps {

@@ -1,10 +1,5 @@
-import type { AssetFolder } from "@/lib/assets";
-
-export interface AppRedirectProps {
-  href: string;
-}
+import type { AssetCategory } from "@/lib/assets";
 
 export interface PortfolioPageProps {
-  initialPath: string[];
-  tree?: AssetFolder;
+  category?: AssetCategory;
 }

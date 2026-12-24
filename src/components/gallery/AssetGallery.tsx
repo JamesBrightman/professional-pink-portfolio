@@ -1,45 +1,19 @@
 "use client";
-/* eslint-disable @next/next/no-img-element */
-import {
-  useCallback,
-  useEffect,
-  useMemo,
-  useState,
-  useSyncExternalStore,
-} from "react";
+import { useCallback, useEffect, useState, useSyncExternalStore } from "react";
 import type { AssetFile } from "@/lib/assets";
-import {
-  attemptVideoAutoplay,
-  collectFiles,
-  formatAssetYear,
-  subscribeToHydration,
-} from "@/components/gallery/galleryUtils";
+import { AssetLightbox } from "@/components/gallery/AssetLightbox";
+import { subscribeToHydration } from "@/components/gallery/galleryUtils";
 import type { AssetGalleryProps } from "@/components/gallery/types";
 import { VirtualizedMasonryGrid } from "@/components/gallery/VirtualizedMasonryGrid";
 import { SiteNav } from "@/components/nav/SiteNav";
 
-export function AssetGallery({ tree, initialPath }: AssetGalleryProps) {
+export function AssetGallery({ assets, activePage }: AssetGalleryProps) {
   const hasMounted = useSyncExternalStore(
     subscribeToHydration,
     () => true,
     () => false,
   );
   const [selectedAsset, setSelectedAsset] = useState<AssetFile | null>(null);
-  const activePath = initialPath;
-  let activeFolder = tree;
-
-  for (const segment of activePath) {
-    const next = activeFolder.folders.find((folder) => folder.name === segment);
-
-    if (!next) {
-      activeFolder = tree;
-      break;
-    }
-
-    activeFolder = next;
-  }
-
-  const assets = useMemo(() => collectFiles(activeFolder), [activeFolder]);
   const scrollGalleryToTop = () => {
     const masonryScroller = document.querySelector<HTMLElement>(
       ".masonry-scroll-shell",
@@ -110,10 +84,8 @@ export function AssetGallery({ tree, initialPath }: AssetGalleryProps) {
   return (
     <section className="flex min-h-0 flex-1 flex-col px-4 pt-5">
       <SiteNav
-        tree={tree}
-        activePath={activePath}
-        activePage={activePath.length === 0 ? "home" : undefined}
-        onHomeClick={activePath.length === 0 ? scrollGalleryToTop : undefined}
+        activePage={activePage}
+        onHomeClick={activePage === "home" ? scrollGalleryToTop : undefined}
       />
 
       {hasMounted ? (
@@ -123,57 +95,7 @@ export function AssetGallery({ tree, initialPath }: AssetGalleryProps) {
       )}
 
       {selectedAsset ? (
-        <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/85 px-2 py-0 sm:p-4"
-          onClick={closeSelectedAsset}
-        >
-          <div
-            className="flex max-h-dvh w-full max-w-full flex-col items-center overflow-y-auto sm:max-h-[calc(100dvh-2rem)] sm:w-auto sm:max-w-[calc(100vw-2rem)] sm:pr-3"
-            onClick={(event) => event.stopPropagation()}
-          >
-            <div className="flex min-h-0 w-full items-center justify-center sm:w-auto">
-              {selectedAsset.kind === "video" ? (
-                <video
-                  ref={attemptVideoAutoplay}
-                  src={selectedAsset.src}
-                  poster={selectedAsset.thumbnailSrc}
-                  autoPlay
-                  controls
-                  loop
-                  muted
-                  playsInline
-                  preload="metadata"
-                  onCanPlay={(event) =>
-                    attemptVideoAutoplay(event.currentTarget)
-                  }
-                  onLoadedData={(event) =>
-                    attemptVideoAutoplay(event.currentTarget)
-                  }
-                  onLoadedMetadata={(event) =>
-                    attemptVideoAutoplay(event.currentTarget)
-                  }
-                  className="max-h-[calc(100dvh-6.5rem)] max-w-full rounded-[18px] object-contain sm:max-h-[calc(100dvh-2rem)] sm:max-w-[calc(100vw-2rem)]"
-                />
-              ) : (
-                <img
-                  src={selectedAsset.src}
-                  alt={selectedAsset.name}
-                  decoding="async"
-                  className="max-h-[calc(100dvh-6.5rem)] max-w-full rounded-[18px] object-contain sm:max-h-[calc(100dvh-2rem)] sm:max-w-[calc(100vw-2rem)]"
-                />
-              )}
-            </div>
-
-            <div className="mt-4 w-full text-center text-white lg:hidden">
-              <p className="text-sm font-semibold tracking-tight">
-                {formatAssetYear(selectedAsset.date)}
-              </p>
-              <p className="mt-1 text-sm leading-5 text-white/90">
-                {selectedAsset.description}
-              </p>
-            </div>
-          </div>
-        </div>
+        <AssetLightbox asset={selectedAsset} onClose={closeSelectedAsset} />
       ) : null}
     </section>
   );
