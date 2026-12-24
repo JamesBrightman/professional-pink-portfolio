@@ -1,6 +1,7 @@
 /* eslint-disable @next/next/no-img-element */
 import Link from "next/link";
 import type { AssetFolder } from "@/lib/assets";
+import { withBasePath } from "@/lib/publicPath";
 import { AboutContactForm } from "@/components/AboutContactForm";
 import { GalleryFooter } from "@/components/gallery/GalleryFooter";
 import { SiteNav } from "@/components/nav/SiteNav";
@@ -51,7 +52,7 @@ export function AboutPage({ tree }: AboutPageProps) {
         <div className="grid gap-6 lg:grid-cols-[minmax(0,0.95fr)_minmax(0,1.05fr)]">
           <div className="mx-auto w-full max-w-[34rem] overflow-hidden lg:mx-0">
             <img
-              src="/about-assets/bpe-about.webp"
+              src={withBasePath("/about-assets/bpe-about.webp")}
               alt="Big Pink Energy portrait"
               className="h-full min-h-[18rem] w-full object-cover"
             />
@@ -95,7 +96,7 @@ export function AboutPage({ tree }: AboutPageProps) {
               >
                 <div className="aspect-[5/4] overflow-hidden">
                   <img
-                    src={card.imageSrc}
+                    src={withBasePath(card.imageSrc)}
                     alt={card.title}
                     className="h-full w-full object-cover transition duration-300 group-hover:scale-[1.03]"
                   />

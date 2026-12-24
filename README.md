@@ -27,13 +27,13 @@ The app is built as a static export, so content is managed in the repository rat
 
 ## Project Structure
 
-- [src/app](/E:/Documents/2.Projects/big-pink-portfolio/src/app) contains the App Router routes and global layout
-- [src/components](/E:/Documents/2.Projects/big-pink-portfolio/src/components) contains the gallery and page components
-- [src/lib/assets.ts](/E:/Documents/2.Projects/big-pink-portfolio/src/lib/assets.ts) reads asset folders, metadata, thumbnails, and media dimensions
-- [public/assets](/E:/Documents/2.Projects/big-pink-portfolio/public/assets) contains full-size site assets used by the gallery
-- [public/assets-thumbs](/E:/Documents/2.Projects/big-pink-portfolio/public/assets-thumbs) contains grid thumbnails
-- [originals](/E:/Documents/2.Projects/big-pink-portfolio/originals) stores source/original media snapshots
-- [scripts](/E:/Documents/2.Projects/big-pink-portfolio/scripts) contains local workflow scripts
+- [src/app](/E:/Documents/2.Projects/professional-pink-portfolio/src/app) contains the App Router routes and global layout
+- [src/components](/E:/Documents/2.Projects/professional-pink-portfolio/src/components) contains the gallery and page components
+- [src/lib/assets.ts](/E:/Documents/2.Projects/professional-pink-portfolio/src/lib/assets.ts) reads asset folders, metadata, thumbnails, and media dimensions
+- [public/assets](/E:/Documents/2.Projects/professional-pink-portfolio/public/assets) contains full-size site assets used by the gallery
+- [public/assets-thumbs](/E:/Documents/2.Projects/professional-pink-portfolio/public/assets-thumbs) contains grid thumbnails
+- [originals](/E:/Documents/2.Projects/professional-pink-portfolio/originals) stores source/original media snapshots
+- [scripts](/E:/Documents/2.Projects/professional-pink-portfolio/scripts) contains local workflow scripts
 
 ## Commands
 
@@ -145,7 +145,7 @@ npm run start:next
 
 ## Deployment Workflow
 
-GitHub Pages deployment is handled by [deploy-pages.yml](/E:/Documents/2.Projects/big-pink-portfolio/.github/workflows/deploy-pages.yml).
+GitHub Pages deployment is handled by [deploy-pages.yml](/E:/Documents/2.Projects/professional-pink-portfolio/.github/workflows/deploy-pages.yml).
 
 On pushes to `main`, the workflow:
 
@@ -157,7 +157,7 @@ On pushes to `main`, the workflow:
 
 ## Static Export Notes
 
-The site is configured for static export in [next.config.ts](/E:/Documents/2.Projects/big-pink-portfolio/next.config.ts).
+The site is configured for static export in [next.config.ts](/E:/Documents/2.Projects/professional-pink-portfolio/next.config.ts).
 
 Important implications:
 

@@ -1,6 +1,6 @@
 import type { NextConfig } from "next";
 
-const repoName = "big-pink-portfolio";
+const repoName = "professional-pink-portfolio";
 const isStaticExport = process.env.STATIC_EXPORT === "true";
 const useRepoSubpath = process.env.GITHUB_PAGES_REPO_SUBPATH === "true";
 const repoBasePath = `/${repoName}`;
