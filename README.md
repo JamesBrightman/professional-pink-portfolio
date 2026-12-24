@@ -4,8 +4,6 @@ The professional portfolio of Brooke, known online as [bigpinkenergy](https://ww
 
 Live site: [portfolio.pink](https://portfolio.pink/)
 
-This started as a copy of [big-pink-portfolio](https://github.com/JamesBrightman/big-pink-portfolio), the site at [bigpinkenergy.com](https://www.bigpinkenergy.com/). The two are now separate: changes here don't affect that site.
-
 ## Pages
 
 | Page            | Shows                                                    |
@@ -83,10 +81,6 @@ The scripts don't process videos, so compress them before adding them:
 
 Overwrite `public/cv.pdf`. The current file is a placeholder.
 
-### Keep the Site Under 1 GB
-
-GitHub Pages limits a published site to 1 GB. Everything in `public/` counts towards that; `originals/` doesn't, because it isn't published.
-
 ## Commands
 
 | Command                         | What it does                                                        |
@@ -120,17 +114,3 @@ Built with [Next.js 16](https://nextjs.org/), [React 19](https://react.dev/), [T
 Pushing to `main` runs [`deploy-pages.yml`](.github/workflows/deploy-pages.yml), which builds the static site and publishes it to GitHub Pages. It can also be run by hand from the repo's Actions tab.
 
 The build takes its base path from the repo's Pages settings, which currently use the custom domain `portfolio.pink`. If the domain changes, run the workflow again. Its DNS is on Cloudflare, where the records must stay on "DNS only" so GitHub can renew the HTTPS certificate.
-
-## Analytics
-
-Google Tag Manager loads only when `NEXT_PUBLIC_GTM_ID` is set:
-
-- **Live site:** add it as a repository variable under Settings → Secrets and variables → Actions → Variables, then redeploy.
-- **Locally:** copy `.env.example` to `.env.local` and set it there.
-
-Events pushed to `dataLayer`:
-
-- `page_view`: page changes
-- `nav_click`: menu clicks
-- `cv_download`: CV downloads
-- `email_send_success` and `email_send_error`: contact form results
