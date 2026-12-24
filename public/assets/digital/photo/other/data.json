@@ -1,68 +1,51 @@
 [
   {
-    "fileName": "10thmayy2024.webp",
-    "title": "Gyaru Selfie",
-    "date": "2024-05-10",
-    "category": "personal"
-  },
-  {
-    "fileName": "cloudcorner.webp",
-    "title": "Sunset",
-    "date": "2024-04-28",
-    "category": "personal"
-  },
-  {
-    "fileName": "swanlake1.webp",
-    "title": "Swan",
-    "date": "2024-04-28",
-    "category": "personal"
-  },
-  {
-    "fileName": "swanlake3.webp",
-    "title": "Swan",
-    "date": "2024-04-28",
-    "category": "personal"
-  },
-  {
     "fileName": "BPE02209.webp",
     "title": "Wingtip - Virgin Atlantic",
     "date": "2026-04-07",
-    "category": "professional"
+    "category": "professional",
+    "description": "Shot on Sony RX100"
   },
   {
     "fileName": "27mar23.webp",
     "title": "Necklace - ASOR London",
     "date": "2023-03-27",
-    "category": "personal"
+    "category": "professional",
+    "description": "Product photography for social"
   },
   {
     "fileName": "tripcrop.webp",
     "title": "Trip/Virgin Atlantic",
     "date": "2024-11-01",
-    "category": "professional"
+    "category": "professional",
+    "description": "Product photography - partnership"
   },
   {
     "fileName": "DSC06211.webp",
     "title": "Redhead Can - Virgin Atlantic",
     "date": "2025-09-24",
-    "category": "professional"
+    "category": "professional",
+    "description": "Product photography"
   },
   {
     "fileName": "BPE00072.webp",
     "title": "Fans - The Mayhem Ball",
     "date": "2025-11-11",
-    "category": "personal"
+    "category": "personal",
+    "description": "Concert photography on Sony RX100"
   },
   {
     "fileName": "BPE00126.webp",
     "title": "Fans - The Mayhem Ball",
     "date": "2025-11-11",
-    "category": "personal"
+    "category": "personal",
+    "description": "Concert photography on Sony RX100"
   },
   {
     "fileName": "BPE00128.webp",
     "title": "Fans - The Mayhem Ball",
     "date": "2025-11-11",
-    "category": "personal"
+    "category": "personal",
+    "description": "Concert photography on Sony RX100"
   }
 ]

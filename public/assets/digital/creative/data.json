@@ -3,294 +3,112 @@
     "fileName": "digi drawing.webp",
     "title": "Madonna Inn",
     "date": "2025-06-18",
-    "category": "personal"
+    "category": "personal",
+    "description": "Digital artwork"
   },
   {
     "fileName": "maurice ramen.webp",
     "title": "Ramen Maurice",
     "date": "2024-10-27",
-    "category": "personal"
+    "category": "personal",
+    "description": "Digital artwork"
   },
   {
     "fileName": "gaga-mickey.webp",
     "title": "Gaga Animated Sketch",
     "date": "2023-08-30",
-    "category": "personal"
+    "category": "personal",
+    "description": "Digital art"
   },
   {
     "fileName": "bey unique collage.webp",
     "title": "Unique Collage",
     "date": "2023-05-09",
-    "category": "personal"
-  },
-  {
-    "fileName": "selfie girlmirror.webp",
-    "title": "Selfie",
-    "date": "2022-04-21",
-    "category": "personal"
-  },
-  {
-    "fileName": "gaga bafta.webp",
-    "title": "Gaga",
-    "date": "2022-03-28",
-    "category": "personal"
-  },
-  {
-    "fileName": "clown doja.webp",
-    "title": "Doja Digi",
-    "date": "2022-02-16",
-    "category": "personal"
-  },
-  {
-    "fileName": "gagajazz1.webp",
-    "title": "Gaga Digi Sketch",
-    "date": "2022-01-13",
-    "category": "personal"
-  },
-  {
-    "fileName": "ari purple print.webp",
-    "title": "Ariana Digi Sketch",
-    "date": "2021-12-27",
-    "category": "personal"
-  },
-  {
-    "fileName": "lnx print.webp",
-    "title": "LNX Digi Sketch",
-    "date": "2021-12-27",
-    "category": "personal"
-  },
-  {
-    "fileName": "metga print.webp",
-    "title": "MET Gaga Digi Sketch",
-    "date": "2021-12-21",
-    "category": "personal"
-  },
-  {
-    "fileName": "zari.webp",
-    "title": "Zari Digi Sketch",
-    "date": "2021-12-18",
-    "category": "personal"
-  },
-  {
-    "fileName": "positions1.webp",
-    "title": "Positions",
-    "date": "2021-03-29",
-    "category": "personal"
+    "category": "personal",
+    "description": "Digital collage artwork"
   },
   {
     "fileName": "MADEWITHLOVE2.webp",
     "title": "Made With Love",
     "date": "2021-02-10",
-    "category": "personal"
-  },
-  {
-    "fileName": "drawings.webp",
-    "title": "big PINK pages illustrations",
-    "date": "2021-01-19",
-    "category": "personal"
-  },
-  {
-    "fileName": "rainbow yellow.webp",
-    "title": "Socks",
-    "date": "2020-12-30",
-    "category": "personal"
+    "category": "personal",
+    "description": "Digital design"
   },
   {
     "fileName": "cruella baddie.webp",
     "title": "Baddie",
     "date": "2020-10-07",
-    "category": "personal"
-  },
-  {
-    "fileName": "gobble me alice.webp",
-    "title": "WAP Alice",
-    "date": "2020-09-22",
-    "category": "personal"
-  },
-  {
-    "fileName": "gobble me swallow me.webp",
-    "title": "WAP Apples",
-    "date": "2020-09-22",
-    "category": "personal"
-  },
-  {
-    "fileName": "BPB cherry draft.webp",
-    "title": "Fruit Draft",
-    "date": "2020-09-01",
-    "category": "personal"
-  },
-  {
-    "fileName": "love bites.webp",
-    "title": "Love Bites",
-    "date": "2020-06-22",
-    "category": "personal"
-  },
-  {
-    "fileName": "sundae girl.webp",
-    "title": "Sundae Girl",
-    "date": "2020-06-22",
-    "category": "personal"
-  },
-  {
-    "fileName": "not ur baby nvr will be.webp",
-    "title": "Not Ur Baby",
-    "date": "2020-04-17",
-    "category": "personal"
+    "category": "personal",
+    "description": "Digital design"
   },
   {
     "fileName": "supersunset.webp",
-    "title": "Super Sunset",
+    "title": "Super Sunset - Allie X",
     "date": "2018-11-01",
-    "category": "personal"
-  },
-  {
-    "fileName": "BTW poster 12feb2017.webp",
-    "title": "Born This Way Animated Poster",
-    "date": "2017-02-12",
-    "category": "personal"
-  },
-  {
-    "fileName": "cake 28mar2018.webp",
-    "title": "Cake Animation",
-    "date": "2018-03-28",
-    "category": "personal"
-  },
-  {
-    "fileName": "enigma 29dec2019.webp",
-    "title": "Enigma Animated Poster",
-    "date": "2019-12-29",
-    "category": "personal"
+    "category": "personal",
+    "description": "Fan art animated design"
   },
   {
     "fileName": "John Wayne 10feb2017.webp",
-    "title": "John Wayne Animated Poster",
+    "title": "John Wayne - Lady Gaga",
     "date": "2017-02-10",
-    "category": "personal"
+    "category": "personal",
+    "description": "Fan art animated poster"
   },
   {
     "fileName": "kali1 26jan2019.webp",
-    "title": "After The Storm Animated Poster",
+    "title": "After The Storm - Kali Uchis",
     "date": "2019-01-26",
-    "category": "personal"
+    "category": "personal",
+    "description": "Fan art animated poster"
   },
   {
     "fileName": "Paparazzi 10feb2017.webp",
-    "title": "Paparazzi Animated Poster",
+    "title": "Paparazzi - Lady Gaga",
     "date": "2017-02-10",
-    "category": "personal"
-  },
-  {
-    "fileName": "twigs1 22apr2019.webp",
-    "title": "Magdalene Animated Poster",
-    "date": "2019-04-22",
-    "category": "personal"
+    "category": "personal",
+    "description": "Fan art animated poster"
   },
   {
     "fileName": "tyrant 29oct2017.webp",
-    "title": "Tyrant Animation",
+    "title": "Tyrant - Kali Uchis",
     "date": "2017-10-29",
-    "category": "personal"
+    "category": "personal",
+    "description": "Fan art animated design"
   },
   {
     "fileName": "Animated-Makeup.webp",
     "title": "Makeup Animation",
     "date": "2026-04-10",
-    "category": "personal"
+    "category": "personal",
+    "description": "Animation for personal Instagram carousel"
   },
   {
     "fileName": "Raja.webp",
     "title": "LA Holiday Diary Animation",
     "date": "2026-04-10",
-    "category": "personal"
+    "category": "personal",
+    "description": "Animation for personal Instagram carousel"
   },
   {
     "fileName": "Food.webp",
     "title": "LA Holiday Diary Animation",
     "date": "2026-04-10",
-    "category": "personal"
-  },
-  {
-    "fileName": "3dec2020.webp",
-    "title": "Socks",
-    "date": "2020-12-03",
-    "category": "personal"
-  },
-  {
-    "fileName": "13nov2020.webp",
-    "title": "Socks Banner",
-    "date": "2020-11-13",
-    "category": "personal"
-  },
-  {
-    "fileName": "12dec21.webp",
-    "title": "Gaga Digi Sketch",
-    "date": "2021-12-21",
-    "category": "personal"
-  },
-  {
-    "fileName": "9dec17.webp",
-    "title": "Gaga",
-    "date": "2017-12-09",
-    "category": "personal"
-  },
-  {
-    "fileName": "IMG_2838.webp",
-    "title": "God Is A Woman Sticker",
-    "date": "2018-12-06",
-    "category": "personal"
-  },
-  {
-    "fileName": "7feb2019.webp",
-    "title": "thank u, next",
-    "date": "2019-02-07",
-    "category": "personal"
-  },
-  {
-    "fileName": "12jan2018.webp",
-    "title": "After The Storm",
-    "date": "2018-01-12",
-    "category": "personal"
-  },
-  {
-    "fileName": "13sep2018.webp",
-    "title": "Mariners Apartment Complex Animated Artwork",
-    "date": "2018-09-13",
-    "category": "personal"
-  },
-  {
-    "fileName": "16jun2019.webp",
-    "title": "La Diabla",
-    "date": "2019-06-16",
-    "category": "personal"
+    "category": "personal",
+    "description": "Animation for personal Instagram carousel"
   },
   {
     "fileName": "17dec2017.webp",
-    "title": "A Star Is Born Animated Poster",
+    "title": "A Star Is Born",
     "date": "2017-12-17",
-    "category": "personal"
+    "category": "personal",
+    "description": "Fan art animated poster"
   },
   {
     "fileName": "maurice bento.webp",
     "title": "Bento Maurice",
     "date": "2026-05-04",
-    "category": "personal"
-  },
-  {
-    "fileName": "slide-1.webp",
-    "title": "IG Animation",
-    "date": "2026-05-25",
-    "category": "personal"
-  },
-  {
-    "fileName": "lift slide.mp4",
-    "title": "IG Animation",
-    "date": "2026-07-12",
-    "category": "personal"
-  },
-  {
-    "fileName": "lucille.webp",
-    "title": "The Seaward",
-    "date": "2026-08-17",
-    "category": "personal"
+    "category": "personal",
+    "description": "Digital art"
   }
 ]
