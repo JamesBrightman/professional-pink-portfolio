@@ -43,8 +43,8 @@ export function SiteNav({ activePage, onHomeClick }: SiteNavProps) {
               href={`/${item}`}
               aria-current={activePage === item ? "page" : undefined}
               onClick={() => trackNavClick(item, `/${item}`)}
-              className={`whitespace-nowrap text-sm font-medium uppercase tracking-[0.01em] underline-offset-8 decoration-2 hover:underline sm:text-3xl ${
-                activePage === item ? "italic underline" : ""
+              className={`whitespace-nowrap text-sm font-medium uppercase tracking-[0.01em] sm:text-3xl ${
+                activePage === item ? "italic" : ""
               }`}
             >
               {item}

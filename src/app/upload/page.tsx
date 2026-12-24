@@ -1,14 +1,10 @@
 import Link from "next/link";
 import { UploadForm } from "@/components/UploadForm";
-import { collectFolderPaths, getAssetTree } from "@/lib/assets";
+import { ASSET_CATEGORIES } from "@/lib/assets";
 
-export default async function UploadPage() {
+export default function UploadPage() {
   const enableLocalUpload =
     process.env.NEXT_PUBLIC_ENABLE_LOCAL_UPLOAD === "true";
-  const tree = await getAssetTree();
-  const folderOptions = collectFolderPaths(tree)
-    .filter((segments) => segments.length > 0)
-    .map((segments) => segments.join("/"));
 
   return (
     <main className="px-4 py-5 text-[#121826]">
@@ -57,7 +53,7 @@ export default async function UploadPage() {
               </p>
             </div>
 
-            <UploadForm folderOptions={folderOptions} />
+            <UploadForm folderOptions={[...ASSET_CATEGORIES]} />
           </>
         ) : (
           <div className="space-y-4 text-sm leading-6 text-[#5b6270]">

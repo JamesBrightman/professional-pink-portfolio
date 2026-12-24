@@ -5,7 +5,8 @@ import path from "node:path";
 import { z } from "zod";
 
 export type AssetKind = "image" | "video";
-export type AssetCategory = "professional" | "personal";
+export const ASSET_CATEGORIES = ["professional", "personal"] as const;
+export type AssetCategory = (typeof ASSET_CATEGORIES)[number];
 
 export const ASSET_DATE_PATTERN = /^\d{4}-\d{2}-\d{2}$/;
 
@@ -14,7 +15,6 @@ export const assetMetadataItemSchema = z.object({
   title: z.string().min(1),
   description: z.string().optional(),
   date: z.string().regex(ASSET_DATE_PATTERN, "Use YYYY-MM-DD"),
-  category: z.enum(["professional", "personal"]),
 });
 
 export const assetMetadataSchema = z.array(assetMetadataItemSchema);
@@ -111,6 +111,11 @@ function getKind(extension: string): AssetKind | null {
   }
 
   return null;
+}
+
+/** The top-level folder under public/assets decides which page an item is on. */
+function getCategory(relativeSegments: string[]) {
+  return ASSET_CATEGORIES.find((category) => category === relativeSegments[0]);
 }
 
 async function readFolderMetadata(folderPath: string) {
@@ -398,6 +403,14 @@ async function readFolder(
       continue;
     }
 
+    const category = getCategory(relativeSegments);
+
+    if (!category) {
+      throw new Error(
+        `${path.join(...relativeSegments, entry.name)} must be inside public/assets/${ASSET_CATEGORIES.join(" or public/assets/")}.`,
+      );
+    }
+
     const metadata = metadataMap.get(entry.name);
 
     if (!metadata) {
@@ -433,7 +446,7 @@ async function readFolder(
       title: metadata.title,
       description: metadata.description,
       date: metadata.date,
-      category: metadata.category,
+      category,
       ...(displayedDimensions ?? null),
     });
   }
@@ -469,16 +482,4 @@ export async function getAssets(category?: AssetCategory) {
   return category
     ? assets.filter((asset) => asset.category === category)
     : assets;
-}
-
-export function collectFolderPaths(
-  root: AssetFolder,
-  prefix: string[] = [],
-): string[][] {
-  return [
-    prefix,
-    ...root.folders.flatMap((folder) =>
-      collectFolderPaths(folder, [...prefix, folder.name]),
-    ),
-  ];
 }

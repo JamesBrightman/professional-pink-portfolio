@@ -33,24 +33,27 @@ Then open [localhost:3000](http://localhost:3000).
 
 ### How Items Are Stored
 
-Each item is a file in a folder under `public/assets`, with an entry in that folder's `data.json`:
+Items live in two folders, and the folder decides which page an item appears on:
+
+- `public/assets/professional`
+- `public/assets/personal`
+
+Each item is a file in one of them, with an entry in that folder's `data.json`:
 
 ```json
 {
   "fileName": "example.webp",
   "title": "Campaign Lockup - Client Name",
   "date": "2026-01-31",
-  "category": "professional",
   "description": "Optional write-up.\n\nA second paragraph."
 }
 ```
 
 - `title`: shown on hover and full screen
 - `date`: `YYYY-MM-DD`; items are sorted newest first and only the year is shown
-- `category`: `professional` or `personal`, which decides the page it appears on
 - `description` (optional): shown only full screen, below the year; use `\n` for a new line
 
-The folders only organise the files. They don't affect which page an item appears on. The build fails if a file has no entry.
+To move an item to the other page, move its file, its thumbnail in `public/assets-thumbs` and its `data.json` entry to the other folder. The build fails if a file has no entry or is outside these two folders.
 
 ### Add an Image With the Upload Page
 
@@ -62,7 +65,7 @@ The page converts the image to WebP (including animated GIFs), creates its thumb
 
 ### Add an Image Manually
 
-1. Put the full-size file in a folder under `public/assets`.
+1. Put the full-size file in `public/assets/professional` or `public/assets/personal`.
 2. Add its entry to that folder's `data.json`.
 3. For a `.png`, `.jpg` or `.jpeg`, run `npm run optimize:new-images`. For a `.webp`, run `npm run thumbnails`.
 4. Run `npm run optimize:large-images`.
@@ -74,7 +77,7 @@ The page converts the image to WebP (including animated GIFs), creates its thumb
 The scripts don't process videos, so compress them before adding them:
 
 1. Export an H.264 `.mp4`. HEVC and `.mov` files don't play in every browser. Aim for 720p for phone footage and no more than 1920px on the longest side.
-2. Put it in a folder under `public/assets` and add its `data.json` entry.
+2. Put it in `public/assets/professional` or `public/assets/personal` and add its `data.json` entry.
 3. Keep the full-quality version in `originals/`.
 
 ### Replace the CV

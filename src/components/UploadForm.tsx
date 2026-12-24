@@ -7,7 +7,6 @@ import type {
   ImageBitmapWithOrientationOptions,
   UploadFormProps,
 } from "@/components/upload/types";
-import type { AssetCategory } from "@/lib/assets";
 const localUploadHelperUrl =
   process.env.NEXT_PUBLIC_LOCAL_UPLOAD_HELPER_URL ?? "";
 const THUMBNAIL_MAX_WIDTH = 420;
@@ -279,7 +278,6 @@ export function UploadForm({ folderOptions }: UploadFormProps) {
     const dateValue = formData.get("date");
     const titleValue = formData.get("title");
     const descriptionValue = formData.get("description");
-    const categoryValue = formData.get("category");
     const fileValue = formData.get("file");
 
     if (
@@ -287,7 +285,6 @@ export function UploadForm({ folderOptions }: UploadFormProps) {
       typeof dateValue !== "string" ||
       typeof titleValue !== "string" ||
       typeof descriptionValue !== "string" ||
-      (categoryValue !== "professional" && categoryValue !== "personal") ||
       !(fileValue instanceof File)
     ) {
       setError("Missing required fields.");
@@ -352,7 +349,6 @@ export function UploadForm({ folderOptions }: UploadFormProps) {
         title: string;
         description?: string;
         date: string;
-        category: AssetCategory;
       }>;
 
       if (!Array.isArray(metadata)) {
@@ -380,7 +376,6 @@ export function UploadForm({ folderOptions }: UploadFormProps) {
           ? { description: descriptionValue.trim() }
           : {}),
         date: dateValue.trim(),
-        category: categoryValue,
       });
 
       await writeFile(
@@ -482,19 +477,6 @@ export function UploadForm({ folderOptions }: UploadFormProps) {
             />
           </label>
         </div>
-
-        <label className="grid gap-2 text-sm font-medium text-[#121826]">
-          Shown under
-          <select
-            name="category"
-            required
-            defaultValue="professional"
-            className="rounded-md border border-[#d8e1ec] bg-white px-3 py-2 text-[#121826] outline-none transition focus:border-[#c8d4e2]"
-          >
-            <option value="professional">Professional</option>
-            <option value="personal">Personal</option>
-          </select>
-        </label>
 
         <label className="grid gap-2 text-sm font-medium text-[#121826]">
           Description (optional)
