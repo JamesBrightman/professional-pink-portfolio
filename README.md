@@ -1,184 +1,136 @@
-# Big Pink Portfolio
+# Professional Pink Portfolio
 
-Live site: [https://www.bigpinkenergy.com/](https://www.bigpinkenergy.com/)
+The professional portfolio of Brooke, known online as [bigpinkenergy](https://www.instagram.com/bigpinkenergy/): client work in design, video and photography, alongside personal art and making.
 
-## Purpose
+Live site: [jamesbrightman.github.io/professional-pink-portfolio](https://jamesbrightman.github.io/professional-pink-portfolio/)
 
-Big Pink Portfolio is a visual portfolio site for `bigpinkenergy`. It presents image and video work in a category-driven masonry gallery with:
+This started as a copy of [big-pink-portfolio](https://github.com/JamesBrightman/big-pink-portfolio), the site at [bigpinkenergy.com](https://www.bigpinkenergy.com/). The two are now separate: changes here don't affect that site.
 
-- static route generation for portfolio sections
-- lightweight metadata-driven asset management via `data.json`
-- thumbnails for grid browsing
-- full-size assets for expanded viewing
-- GitHub Pages deployment
+## Pages
 
-The app is built as a static export, so content is managed in the repository rather than through a live CMS.
+| Page            | Shows                                                    |
+| --------------- | -------------------------------------------------------- |
+| `/`             | All work, newest first                                   |
+| `/professional` | Client and commissioned work                             |
+| `/personal`     | Personal projects                                        |
+| `/about`        | Bio, CV download and contact form                        |
+| `/upload`       | Local tool for adding images (disabled on the live site) |
 
-## Tech Stack
+Clicking an item opens it full screen with its title, year and optional description. The "Say hi" tab at the bottom of every page opens the social links, email address and CV download.
 
-- [Next.js 16](https://nextjs.org/) App Router
-- [React 19](https://react.dev/)
-- [TypeScript](https://www.typescriptlang.org/)
-- [Tailwind CSS 4](https://tailwindcss.com/)
-- [`react-virtualized`](https://github.com/bvaughn/react-virtualized) for the masonry grid
-- [`sharp`](https://sharp.pixelplumbing.com/) for image conversion and thumbnail generation
-- `ffprobe-static` for video dimension detection during asset indexing
-- GitHub Actions for GitHub Pages deployment
+There is no CMS. All content lives in this repo, and the site is rebuilt whenever `main` is pushed.
 
-## Project Structure
+## Getting Started
 
-- [src/app](/E:/Documents/2.Projects/professional-pink-portfolio/src/app) contains the App Router routes and global layout
-- [src/components](/E:/Documents/2.Projects/professional-pink-portfolio/src/components) contains the gallery and page components
-- [src/lib/assets.ts](/E:/Documents/2.Projects/professional-pink-portfolio/src/lib/assets.ts) reads asset folders, metadata, thumbnails, and media dimensions
-- [public/assets](/E:/Documents/2.Projects/professional-pink-portfolio/public/assets) contains full-size site assets used by the gallery
-- [public/assets-thumbs](/E:/Documents/2.Projects/professional-pink-portfolio/public/assets-thumbs) contains grid thumbnails
-- [originals](/E:/Documents/2.Projects/professional-pink-portfolio/originals) stores source/original media snapshots
-- [scripts](/E:/Documents/2.Projects/professional-pink-portfolio/scripts) contains local workflow scripts
-
-## Commands
-
-- `npm run dev`
-  Starts local development through the local helper wrapper.
-
-- `npm run dev:next`
-  Starts plain Next.js development mode.
-
-- `npm run build`
-  Builds the production Next.js app.
-
-- `npm run build:pages`
-  Builds the static export used for GitHub Pages and writes output to `out/`.
-
-- `npm run start`
-  Starts the local production helper flow.
-
-- `npm run start:next`
-  Starts the built Next.js app directly.
-
-- `npm run lint`
-  Runs ESLint.
-
-- `npm run thumbnails`
-  Regenerates thumbnails in `public/assets-thumbs` from files in `public/assets`.
-
-- `npm run optimize:new-images -- --dry-run`
-  Lists non-WebP images in `public/assets` that the conversion workflow would process.
-
-- `npm run optimize:new-images`
-  Converts remaining `.png`, `.jpg`, and `.jpeg` images in `public/assets` to `.webp`, creates matching thumbnails, and updates the relevant `data.json` entries. Video files are skipped.
-
-- `npm run optimize:large-images -- --dry-run`
-  Lists still `.webp` images in `public/assets` larger than 2400px that would be downsized.
-
-- `npm run optimize:large-images`
-  Downsizes those images in place, using the same WebP settings as the conversion workflow.
-
-## Analytics
-
-The site is set up for Google Tag Manager and stays disabled unless a container ID is present.
-
-Set this in `.env.local` for local/prod builds:
+Requires Node.js 22, the version the deploy uses.
 
 ```bash
-NEXT_PUBLIC_GTM_ID=GTM-5BP89VFG
-```
-
-Notes:
-
-- GTM is injected from the root layout, including the `noscript` iframe fallback
-- App Router page changes push a `page_view` event into `dataLayer`
-- navigation clicks push `nav_click`
-- successful contact form sends push `email_send_success`
-- failed contact form sends push `email_send_error`
-- if `NEXT_PUBLIC_GTM_ID` is unset, no GTM script is injected
-
-## Content Workflows
-
-### Add a New Asset Manually
-
-1. Add the full-size file to the correct folder under `public/assets/...`.
-2. Add or update the matching entry in that folder's `data.json`:
-   - `title`: shown on hover and full screen
-   - `category`: `professional` or `personal`, which decides the menu page it appears on
-   - `date`: `YYYY-MM-DD`, newest first
-   - `description` (optional): write-up shown full screen; use `\n` for a new line
-3. If the file is already a `.webp`, run `npm run thumbnails` to generate the grid thumbnail if needed.
-4. If the file is a `.png`, `.jpg`, or `.jpeg`, run `npm run optimize:new-images`.
-5. Run `npm run optimize:large-images` to downsize anything larger than the site needs.
-6. Run `npm run build` to verify the portfolio still builds cleanly.
-
-### Replace the CV
-
-The "Download CV" buttons serve `public/cv.pdf`. It is a placeholder; overwrite that file with the real one.
-
-### Convert Newly Added JPG/PNG Images
-
-Use the dry run first:
-
-```bash
-npm run optimize:new-images -- --dry-run
-```
-
-Then run the real conversion:
-
-```bash
-npm run optimize:new-images
-```
-
-This workflow:
-
-- finds `.png`, `.jpg`, and `.jpeg` files that do not yet have a sibling `.webp`
-- creates a full-size `.webp` asset in the same folder
-- creates a thumbnail `.webp` in `public/assets-thumbs`
-- updates the matching filename in `data.json`
-- moves the original source file into `originals/`
-
-### Regenerate Thumbnails
-
-If thumbnails are missing or stale, run:
-
-```bash
-npm run thumbnails
-```
-
-This reads from `public/assets` and writes thumbnail `.webp` files to `public/assets-thumbs`.
-
-### Verify Locally
-
-Use one of:
-
-```bash
+npm install
 npm run dev
 ```
 
-or:
+Then open [localhost:3000](http://localhost:3000).
 
-```bash
-npm run build
-npm run start:next
+## Managing Content
+
+### How Items Are Stored
+
+Each item is a file in a folder under `public/assets`, with an entry in that folder's `data.json`:
+
+```json
+{
+  "fileName": "example.webp",
+  "title": "Campaign Lockup - Client Name",
+  "date": "2026-01-31",
+  "category": "professional",
+  "description": "Optional write-up.\n\nA second paragraph."
+}
 ```
 
-## Deployment Workflow
+- `title`: shown on hover and full screen
+- `date`: `YYYY-MM-DD`; items are sorted newest first and only the year is shown
+- `category`: `professional` or `personal`, which decides the page it appears on
+- `description` (optional): shown only full screen, below the year; use `\n` for a new line
 
-GitHub Pages deployment is handled by [deploy-pages.yml](/E:/Documents/2.Projects/professional-pink-portfolio/.github/workflows/deploy-pages.yml).
+The folders only organise the files. They don't affect which page an item appears on. The build fails if a file has no entry.
 
-On pushes to `main`, the workflow:
+### Add an Image With the Upload Page
 
-1. checks out the repository
-2. installs dependencies with `npm ci`
-3. runs `npm run build:pages`
-4. uploads `out/` as the Pages artifact
-5. deploys the static export to GitHub Pages
+1. Run `npm run dev` and open [localhost:3000/upload](http://localhost:3000/upload) in Chrome or Edge.
+2. Choose this repo's root folder, fill in the form and submit.
+3. Run `npm run optimize:large-images`.
 
-The build reads its base path from the repo's Pages settings, so after adding or changing the custom domain, re-run the workflow.
+The page converts the image to WebP (including animated GIFs), creates its thumbnail, adds the `data.json` entry and copies the source file into `originals/`.
 
-## Static Export Notes
+### Add an Image Manually
 
-The site is configured for static export in [next.config.ts](/E:/Documents/2.Projects/professional-pink-portfolio/next.config.ts).
+1. Put the full-size file in a folder under `public/assets`.
+2. Add its entry to that folder's `data.json`.
+3. For a `.png`, `.jpg` or `.jpeg`, run `npm run optimize:new-images`. For a `.webp`, run `npm run thumbnails`.
+4. Run `npm run optimize:large-images`.
 
-Important implications:
+`optimize:new-images` converts the file to WebP, creates its thumbnail, updates `fileName` in `data.json` and moves the source file into `originals/`. Both `optimize` commands accept `-- --dry-run` to list what would change.
 
-- portfolio routes are prerendered at build time
-- browser uploads are disabled in static export mode
-- asset and metadata updates must happen in the repo before deployment
-- GitHub Pages can serve the generated `out/` directory without a Node server
+### Add a Video
+
+The scripts don't process videos, so compress them before adding them:
+
+1. Export an H.264 `.mp4`. HEVC and `.mov` files don't play in every browser. Aim for 720p for phone footage and no more than 1920px on the longest side.
+2. Put it in a folder under `public/assets` and add its `data.json` entry.
+3. Keep the full-quality version in `originals/`.
+
+### Replace the CV
+
+Overwrite `public/cv.pdf`. The current file is a placeholder.
+
+### Keep the Site Under 1 GB
+
+GitHub Pages limits a published site to 1 GB. Everything in `public/` counts towards that; `originals/` doesn't, because it isn't published.
+
+## Commands
+
+| Command                         | What it does                                                        |
+| ------------------------------- | ------------------------------------------------------------------- |
+| `npm run dev`                   | Runs the site locally with the image helper used by the upload page |
+| `npm run dev:next`              | Runs the site locally without the helper                            |
+| `npm run build`                 | Builds the site and checks that every item has valid metadata       |
+| `npm run start`                 | Serves the last `npm run build`, with the helper                    |
+| `npm run start:next`            | Serves the last `npm run build`, without the helper                 |
+| `npm run build:pages`           | Builds the static site that GitHub Pages serves, into `out/`        |
+| `npm run optimize:new-images`   | Converts PNG and JPG items to WebP, with thumbnails                 |
+| `npm run optimize:large-images` | Downsizes still WebP items larger than 2400px, in place             |
+| `npm run thumbnails`            | Creates missing or out-of-date 420px grid thumbnails                |
+| `npm run lint`                  | Runs ESLint                                                         |
+| `npm run format`                | Formats the code with Prettier (`format:check` only reports)        |
+
+## Project Structure
+
+- [`src/app`](src/app): routes, global layout and styles, including the brand pink
+- [`src/components`](src/components): gallery, full-screen view, menu, social tab and About page
+- [`src/lib/assets.ts`](src/lib/assets.ts): reads items, metadata, thumbnails and media dimensions
+- [`public/assets`](public/assets): published images and videos, with their `data.json` files
+- [`public/assets-thumbs`](public/assets-thumbs): grid thumbnails
+- [`originals`](originals): source files, not published
+- [`scripts`](scripts): local content and build scripts
+
+Built with [Next.js 16](https://nextjs.org/), [React 19](https://react.dev/), [TypeScript](https://www.typescriptlang.org/) and [Tailwind CSS 4](https://tailwindcss.com/). The grid uses [`react-virtualized`](https://github.com/bvaughn/react-virtualized), images are processed with [`sharp`](https://sharp.pixelplumbing.com/), and `ffprobe-static` reads video dimensions.
+
+## Deployment
+
+Pushing to `main` runs [`deploy-pages.yml`](.github/workflows/deploy-pages.yml), which builds the static site and publishes it to GitHub Pages. It can also be run by hand from the repo's Actions tab.
+
+The build takes its base path from the repo's Pages settings, so it works at the default address or on a custom domain. After adding or changing a custom domain, run the workflow again.
+
+## Analytics
+
+Google Tag Manager loads only when `NEXT_PUBLIC_GTM_ID` is set:
+
+- **Live site:** add it as a repository variable under Settings → Secrets and variables → Actions → Variables, then redeploy.
+- **Locally:** copy `.env.example` to `.env.local` and set it there.
+
+Events pushed to `dataLayer`:
+
+- `page_view`: page changes
+- `nav_click`: menu clicks
+- `cv_download`: CV downloads
+- `email_send_success` and `email_send_error`: contact form results
