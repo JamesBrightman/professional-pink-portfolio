@@ -1,5 +1,11 @@
 "use client";
-import { useCallback, useEffect, useState, useSyncExternalStore } from "react";
+import {
+  useCallback,
+  useEffect,
+  useRef,
+  useState,
+  useSyncExternalStore,
+} from "react";
 import type { AssetFile } from "@/lib/assets";
 import { AssetLightbox } from "@/components/gallery/AssetLightbox";
 import { subscribeToHydration } from "@/components/gallery/galleryUtils";
@@ -14,6 +20,8 @@ export function AssetGallery({ assets, activePage }: AssetGalleryProps) {
     () => false,
   );
   const [selectedAsset, setSelectedAsset] = useState<AssetFile | null>(null);
+  // history.back() finishes later, so a second close must not go back again.
+  const isClosingRef = useRef(false);
   const scrollGalleryToTop = () => {
     const masonryScroller = document.querySelector<HTMLElement>(
       ".masonry-scroll-shell",
@@ -25,11 +33,12 @@ export function AssetGallery({ assets, activePage }: AssetGalleryProps) {
     });
   };
   const closeSelectedAsset = useCallback(() => {
-    if (!selectedAsset) {
+    if (!selectedAsset || isClosingRef.current) {
       return;
     }
 
     if (window.history.state?.assetLightbox === true) {
+      isClosingRef.current = true;
       window.history.back();
 
       return;
@@ -42,6 +51,8 @@ export function AssetGallery({ assets, activePage }: AssetGalleryProps) {
     if (!selectedAsset) {
       return undefined;
     }
+
+    isClosingRef.current = false;
 
     if (window.history.state?.assetLightbox !== true) {
       window.history.pushState(

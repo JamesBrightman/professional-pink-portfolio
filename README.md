@@ -74,11 +74,12 @@ The page converts the image to WebP (including animated GIFs), creates its thumb
 
 ### Add a Video
 
-The scripts don't process videos, so compress them before adding them:
+1. Put it in `public/assets/professional` or `public/assets/personal` and add its `data.json` entry.
+2. Run `npm run optimize:videos`.
 
-1. Export an H.264 `.mp4`. HEVC and `.mov` files don't play in every browser. Aim for 720p for phone footage and no more than 1920px on the longest side.
-2. Put it in `public/assets/professional` or `public/assets/personal` and add its `data.json` entry.
-3. Keep the full-quality version in `originals/`.
+The script needs [ffmpeg](https://ffmpeg.org/download.html) on your PATH, or its location in `FFMPEG_PATH`. It converts videos to H.264 `.mp4`, which plays in every browser, using the smallest version that still closely matches the source. It updates `fileName` if needed and moves the source into `originals/`. Videos that wouldn't shrink by at least 20% are left alone.
+
+Add `-- --dry-run` to see the savings first, or part of a file name to do only that video, such as `npm run optimize:videos -- baubles`.
 
 ### Replace the CV
 
@@ -96,6 +97,7 @@ Overwrite `public/cv.pdf`. The current file is a placeholder.
 | `npm run build:pages`           | Builds the static site that GitHub Pages serves, into `out/`        |
 | `npm run optimize:new-images`   | Converts PNG and JPG items to WebP, with thumbnails                 |
 | `npm run optimize:large-images` | Downsizes still WebP items larger than 2400px, in place             |
+| `npm run optimize:videos`       | Compresses videos to H.264 (needs ffmpeg)                           |
 | `npm run thumbnails`            | Creates missing or out-of-date 420px grid thumbnails                |
 | `npm run lint`                  | Runs ESLint                                                         |
 | `npm run format`                | Formats the code with Prettier (`format:check` only reports)        |

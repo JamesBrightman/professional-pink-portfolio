@@ -28,7 +28,10 @@ export function AssetLightbox({ asset, onClose }: AssetLightboxProps) {
         type="button"
         autoFocus
         aria-label="Close"
-        onClick={onClose}
+        onClick={(event) => {
+          event.stopPropagation();
+          onClose();
+        }}
         className="fixed right-4 top-4 z-10 rounded-full border-2 border-brand bg-white p-1.5 text-brand transition hover:bg-brand hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2"
       >
         <CloseIcon />

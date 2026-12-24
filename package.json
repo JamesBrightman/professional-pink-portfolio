@@ -10,6 +10,7 @@
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "optimize:new-images": "node scripts/optimize-new-images.mjs",
+    "optimize:videos": "node scripts/optimize-videos.mjs",
     "optimize:large-images": "node scripts/shrink-large-images.mjs",
     "thumbnails": "node scripts/generate-thumbnails.mjs",
     "start": "node scripts/run-local.mjs start",
