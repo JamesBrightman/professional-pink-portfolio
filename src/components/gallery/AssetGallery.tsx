@@ -1,96 +1,62 @@
 "use client";
-import {
-  useCallback,
-  useEffect,
-  useRef,
-  useState,
-  useSyncExternalStore,
-} from "react";
+import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import type { AssetFile } from "@/lib/assets";
 import { AssetLightbox } from "@/components/gallery/AssetLightbox";
-import { subscribeToHydration } from "@/components/gallery/galleryUtils";
-import type { AssetGalleryProps } from "@/components/gallery/types";
 import { VirtualizedMasonryGrid } from "@/components/gallery/VirtualizedMasonryGrid";
-import { SiteNav } from "@/components/nav/SiteNav";
+import { type SitePage, SiteNav } from "@/components/nav/SiteNav";
+
+type AssetGalleryProps = {
+  assets: AssetFile[];
+  activePage: SitePage;
+};
+
+const subscribeToNothing = () => () => {};
+
+function scrollGalleryToTop() {
+  document
+    .querySelector(".masonry-scroll-shell")
+    ?.scrollTo({ top: 0, behavior: "smooth" });
+}
 
 export function AssetGallery({ assets, activePage }: AssetGalleryProps) {
-  const hasMounted = useSyncExternalStore(
-    subscribeToHydration,
+  // The grid needs the window size, so it only renders in the browser.
+  const isBrowser = useSyncExternalStore(
+    subscribeToNothing,
     () => true,
     () => false,
   );
   const [selectedAsset, setSelectedAsset] = useState<AssetFile | null>(null);
   // history.back() finishes later, so a second close must not go back again.
   const isClosingRef = useRef(false);
-  const scrollGalleryToTop = () => {
-    const masonryScroller = document.querySelector<HTMLElement>(
-      ".masonry-scroll-shell",
-    );
 
-    masonryScroller?.scrollTo({
-      top: 0,
-      behavior: "smooth",
-    });
-  };
-  const closeSelectedAsset = useCallback(() => {
-    if (!selectedAsset || isClosingRef.current) {
-      return;
-    }
-
-    if (window.history.state?.assetLightbox === true) {
+  // Opening an item adds a history entry, so the browser's back button closes
+  // it. Closing it any other way goes back past that entry.
+  const closeSelectedAsset = () => {
+    if (!isClosingRef.current) {
       isClosingRef.current = true;
       window.history.back();
-
-      return;
     }
-
-    setSelectedAsset(null);
-  }, [selectedAsset]);
+  };
 
   useEffect(() => {
     if (!selectedAsset) {
-      return undefined;
+      return;
     }
 
     isClosingRef.current = false;
 
-    if (window.history.state?.assetLightbox !== true) {
+    if (!window.history.state?.assetLightbox) {
       window.history.pushState(
         { ...window.history.state, assetLightbox: true },
         "",
       );
     }
 
-    const onPopState = () => {
-      setSelectedAsset(null);
-    };
-
+    const onPopState = () => setSelectedAsset(null);
     window.addEventListener("popstate", onPopState);
 
-    return () => {
-      window.removeEventListener("popstate", onPopState);
-    };
+    return () => window.removeEventListener("popstate", onPopState);
   }, [selectedAsset]);
-
-  useEffect(() => {
-    if (!selectedAsset) {
-      return undefined;
-    }
-
-    const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key === "Escape") {
-        closeSelectedAsset();
-      }
-    };
-
-    window.addEventListener("keydown", onKeyDown);
-    document.body.style.overflow = "hidden";
-
-    return () => {
-      window.removeEventListener("keydown", onKeyDown);
-      document.body.style.overflow = "";
-    };
-  }, [closeSelectedAsset, selectedAsset]);
 
   return (
     <section className="flex min-h-0 flex-1 flex-col px-4 pt-5">
@@ -99,11 +65,9 @@ export function AssetGallery({ assets, activePage }: AssetGalleryProps) {
         onHomeClick={activePage === "home" ? scrollGalleryToTop : undefined}
       />
 
-      {hasMounted ? (
+      {isBrowser ? (
         <VirtualizedMasonryGrid assets={assets} onOpen={setSelectedAsset} />
-      ) : (
-        <div className="min-h-[60vh]" />
-      )}
+      ) : null}
 
       {selectedAsset ? (
         <AssetLightbox asset={selectedAsset} onClose={closeSelectedAsset} />

@@ -1,485 +1,142 @@
-import { cache } from "react";
+import { execFile } from "node:child_process";
 import fs from "node:fs/promises";
-import { spawn } from "node:child_process";
 import path from "node:path";
+import { promisify } from "node:util";
+import ffprobe from "ffprobe-static";
+import sharp from "sharp";
 import { z } from "zod";
+import { withBasePath } from "@/lib/publicPath";
 
-export type AssetKind = "image" | "video";
 export const ASSET_CATEGORIES = ["professional", "personal"] as const;
 export type AssetCategory = (typeof ASSET_CATEGORIES)[number];
 
-export const ASSET_DATE_PATTERN = /^\d{4}-\d{2}-\d{2}$/;
+const metadataSchema = z.array(
+  z.object({
+    fileName: z.string().min(1),
+    title: z.string().min(1),
+    description: z.string().optional(),
+    date: z.string().regex(/^\d{4}-\d{2}-\d{2}$/, "Use YYYY-MM-DD"),
+  }),
+);
 
-export const assetMetadataItemSchema = z.object({
-  fileName: z.string().min(1),
-  title: z.string().min(1),
-  description: z.string().optional(),
-  date: z.string().regex(ASSET_DATE_PATTERN, "Use YYYY-MM-DD"),
-});
+export type AssetMetadata = z.infer<typeof metadataSchema>[number];
 
-export const assetMetadataSchema = z.array(assetMetadataItemSchema);
-
-export type AssetMetadataItem = z.infer<typeof assetMetadataItemSchema>;
-
-export type AssetFile = {
-  name: string;
+export type AssetFile = Omit<AssetMetadata, "fileName"> & {
   src: string;
   thumbnailSrc?: string;
-  kind: AssetKind;
-  title: string;
-  description?: string;
-  date: string;
-  category: AssetCategory;
-  width?: number;
-  height?: number;
-};
-
-export type AssetFolder = {
-  name: string;
-  path: string[];
-  folders: AssetFolder[];
-  files: AssetFile[];
-};
-
-const ASSET_ROOT = path.join(process.cwd(), "public", "assets");
-const THUMBNAIL_ROOT = path.join(process.cwd(), "public", "assets-thumbs");
-const PUBLIC_BASE_PATH = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
-const ffprobePackageRoot = path.join(
-  process.cwd(),
-  "node_modules",
-  "ffprobe-static",
-);
-const MEDIA_EXTENSIONS = new Set([
-  ".avif",
-  ".gif",
-  ".jpeg",
-  ".jpg",
-  ".mov",
-  ".mp4",
-  ".png",
-  ".webm",
-  ".webp",
-]);
-
-type AssetDimensions = {
+  kind: "image" | "video";
   width: number;
   height: number;
 };
 
-function toPublicSrc(filePath: string) {
-  return filePath.split(path.sep).join("/");
+const ASSET_ROOT = path.join(process.cwd(), "public", "assets");
+const THUMBNAIL_ROOT = path.join(process.cwd(), "public", "assets-thumbs");
+const IMAGE_EXTENSIONS = [".avif", ".gif", ".jpeg", ".jpg", ".png", ".webp"];
+const VIDEO_EXTENSIONS = [".mov", ".mp4", ".webm"];
+
+const execFileAsync = promisify(execFile);
+
+/** Lists every path under a folder, relative to it and with forward slashes. */
+async function listPaths(root: string) {
+  const paths = await fs.readdir(root, { recursive: true });
+
+  return paths.map((filePath) => filePath.replaceAll(path.sep, "/"));
 }
 
-function fileBaseName(fileName: string) {
-  const dotIndex = fileName.lastIndexOf(".");
-
-  return dotIndex > 0 ? fileName.slice(0, dotIndex) : fileName;
-}
-
-function getAssetPublicSrc(relativeSegments: string[], fileName: string) {
-  return `${PUBLIC_BASE_PATH}/${toPublicSrc(
-    path.join("assets", ...relativeSegments, fileName),
-  )}`;
-}
-
-function getThumbnailPublicSrc(relativeSegments: string[], fileName: string) {
-  return `${PUBLIC_BASE_PATH}/${toPublicSrc(
-    path.join(
-      "assets-thumbs",
-      ...relativeSegments,
-      `${fileBaseName(fileName)}.webp`,
-    ),
-  )}`;
-}
-
-async function hasFile(filePath: string) {
-  try {
-    await fs.access(filePath);
-    return true;
-  } catch {
-    return false;
-  }
-}
-
-function getKind(extension: string): AssetKind | null {
-  if ([".mp4", ".mov", ".webm"].includes(extension)) {
-    return "video";
-  }
-
-  if (MEDIA_EXTENSIONS.has(extension)) {
-    return "image";
-  }
-
-  return null;
-}
-
-/** The top-level folder under public/assets decides which page an item is on. */
-function getCategory(relativeSegments: string[]) {
-  return ASSET_CATEGORIES.find((category) => category === relativeSegments[0]);
-}
-
-async function readFolderMetadata(folderPath: string) {
-  const metadataPath = path.join(folderPath, "data.json");
-
-  try {
-    const rawMetadata = await fs.readFile(metadataPath, "utf8");
-    const parsedMetadata = assetMetadataSchema.parse(JSON.parse(rawMetadata));
-
-    return new Map(parsedMetadata.map((item) => [item.fileName, item]));
-  } catch (error) {
-    if ((error as NodeJS.ErrnoException).code === "ENOENT") {
-      return new Map<string, AssetMetadataItem>();
-    }
-
-    throw error;
-  }
-}
-
-async function readFileHeader(filePath: string, length: number) {
-  const file = await fs.open(filePath, "r");
-
-  try {
-    const buffer = Buffer.alloc(length);
-    const { bytesRead } = await file.read(buffer, 0, length, 0);
-
-    return buffer.subarray(0, bytesRead);
-  } finally {
-    await file.close();
-  }
-}
-
-function parseWebpDimensions(buffer: Buffer): AssetDimensions | null {
-  if (
-    buffer.length < 30 ||
-    buffer.toString("ascii", 0, 4) !== "RIFF" ||
-    buffer.toString("ascii", 8, 12) !== "WEBP"
-  ) {
-    return null;
-  }
-
-  const chunkType = buffer.toString("ascii", 12, 16);
-
-  if (chunkType === "VP8X" && buffer.length >= 30) {
-    return {
-      width: 1 + buffer.readUIntLE(24, 3),
-      height: 1 + buffer.readUIntLE(27, 3),
-    };
-  }
-
-  if (chunkType === "VP8L" && buffer.length >= 25) {
-    const bits = buffer.readUInt32LE(21);
-
-    return {
-      width: (bits & 0x3fff) + 1,
-      height: ((bits >> 14) & 0x3fff) + 1,
-    };
-  }
-
-  if (chunkType === "VP8 " && buffer.length >= 30) {
-    return {
-      width: buffer.readUInt16LE(26),
-      height: buffer.readUInt16LE(28),
-    };
-  }
-
-  return null;
-}
-
-function parseGifDimensions(buffer: Buffer): AssetDimensions | null {
-  if (
-    buffer.length < 10 ||
-    (buffer.toString("ascii", 0, 6) !== "GIF87a" &&
-      buffer.toString("ascii", 0, 6) !== "GIF89a")
-  ) {
-    return null;
-  }
-
-  return {
-    width: buffer.readUInt16LE(6),
-    height: buffer.readUInt16LE(8),
-  };
-}
-
-function parsePngDimensions(buffer: Buffer): AssetDimensions | null {
-  if (
-    buffer.length < 24 ||
-    buffer.readUInt32BE(0) !== 0x89504e47 ||
-    buffer.toString("ascii", 12, 16) !== "IHDR"
-  ) {
-    return null;
-  }
-
-  return {
-    width: buffer.readUInt32BE(16),
-    height: buffer.readUInt32BE(20),
-  };
-}
-
-function parseJpegDimensions(buffer: Buffer): AssetDimensions | null {
-  if (buffer.length < 4 || buffer[0] !== 0xff || buffer[1] !== 0xd8) {
-    return null;
-  }
-
-  let offset = 2;
-
-  while (offset + 9 < buffer.length) {
-    if (buffer[offset] !== 0xff) {
-      offset += 1;
-      continue;
-    }
-
-    const marker = buffer[offset + 1];
-
-    if (marker === 0xd8 || marker === 0xd9) {
-      offset += 2;
-      continue;
-    }
-
-    const segmentLength = buffer.readUInt16BE(offset + 2);
-
-    if (segmentLength < 2 || offset + 2 + segmentLength > buffer.length) {
-      return null;
-    }
-
-    const isStartOfFrame =
-      marker >= 0xc0 && marker <= 0xcf && ![0xc4, 0xc8, 0xcc].includes(marker);
-
-    if (isStartOfFrame) {
-      return {
-        width: buffer.readUInt16BE(offset + 7),
-        height: buffer.readUInt16BE(offset + 5),
-      };
-    }
-
-    offset += 2 + segmentLength;
-  }
-
-  return null;
-}
-
-async function readImageDimensions(
-  filePath: string,
-): Promise<AssetDimensions | null> {
-  const extension = path.extname(filePath).toLowerCase();
-
-  if (extension === ".webp") {
-    const buffer = await readFileHeader(filePath, 64);
-
-    return parseWebpDimensions(buffer);
-  }
-
-  if (extension === ".gif") {
-    const buffer = await readFileHeader(filePath, 32);
-
-    return parseGifDimensions(buffer);
-  }
-
-  if (extension === ".png") {
-    const buffer = await readFileHeader(filePath, 32);
-
-    return parsePngDimensions(buffer);
-  }
-
-  if (extension === ".jpg" || extension === ".jpeg") {
-    const buffer = await readFileHeader(filePath, 4096);
-
-    return parseJpegDimensions(buffer);
-  }
-
-  return null;
-}
-
-async function readVideoDimensions(
-  filePath: string,
-): Promise<AssetDimensions | null> {
-  const ffprobePath = path.join(
-    ffprobePackageRoot,
-    "bin",
-    process.platform,
-    process.arch,
-    process.platform === "win32" ? "ffprobe.exe" : "ffprobe",
+async function readMetadata(category: AssetCategory) {
+  const file = path.join(ASSET_ROOT, category, "data.json");
+  const items = metadataSchema.parse(
+    JSON.parse(await fs.readFile(file, "utf8")),
   );
 
-  if (!(await hasFile(ffprobePath))) {
-    return null;
-  }
-
-  return new Promise((resolve, reject) => {
-    const child = spawn(
-      ffprobePath,
-      [
-        "-v",
-        "error",
-        "-select_streams",
-        "v:0",
-        "-show_entries",
-        "stream=width,height",
-        "-of",
-        "json",
-        filePath,
-      ],
-      {
-        stdio: ["ignore", "pipe", "pipe"],
-        windowsHide: true,
-      },
-    );
-
-    let stdout = "";
-    let stderr = "";
-
-    child.stdout.on("data", (chunk) => {
-      stdout += chunk.toString();
-    });
-
-    child.stderr.on("data", (chunk) => {
-      stderr += chunk.toString();
-    });
-
-    child.on("error", reject);
-    child.on("close", (code) => {
-      if (code !== 0) {
-        reject(new Error(`ffprobe exited with code ${code}: ${stderr}`));
-        return;
-      }
-
-      try {
-        const parsed = JSON.parse(stdout) as {
-          streams?: Array<{ width?: number; height?: number }>;
-        };
-        const stream = parsed.streams?.[0];
-
-        if (
-          typeof stream?.width === "number" &&
-          typeof stream?.height === "number" &&
-          stream.width > 0 &&
-          stream.height > 0
-        ) {
-          resolve({
-            width: stream.width,
-            height: stream.height,
-          });
-          return;
-        }
-
-        resolve(null);
-      } catch (error) {
-        reject(error);
-      }
-    });
-  });
+  return items.map((item) => [`${category}/${item.fileName}`, item] as const);
 }
 
-async function readFolder(
-  folderPath: string,
-  relativeSegments: string[],
-): Promise<AssetFolder> {
-  const entries = await fs.readdir(folderPath, { withFileTypes: true });
-  const folders: AssetFolder[] = [];
-  const files: AssetFile[] = [];
-  const metadataMap = await readFolderMetadata(folderPath);
+async function readImageSize(filePath: string) {
+  const { autoOrient } = await sharp(filePath).metadata();
 
-  for (const entry of entries) {
-    const nextPath = path.join(folderPath, entry.name);
+  return { width: autoOrient.width, height: autoOrient.height };
+}
 
-    if (entry.isDirectory()) {
-      folders.push(
-        await readFolder(nextPath, [...relativeSegments, entry.name]),
-      );
+async function readVideoSize(filePath: string) {
+  const { stdout } = await execFileAsync(ffprobe.path, [
+    "-v",
+    "error",
+    "-select_streams",
+    "v:0",
+    "-show_entries",
+    "stream=width,height",
+    "-of",
+    "csv=p=0",
+    filePath,
+  ]);
+  const [width, height] = stdout.split(",").map(Number);
+
+  return { width, height };
+}
+
+/** Reads every item, or one category's, newest first. */
+export async function getAssets(
+  onlyCategory?: AssetCategory,
+): Promise<AssetFile[]> {
+  const metadata = new Map<string, AssetMetadata>(
+    (await Promise.all(ASSET_CATEGORIES.map(readMetadata))).flat(),
+  );
+  const paths = await listPaths(ASSET_ROOT);
+  const thumbnails = new Set(await listPaths(THUMBNAIL_ROOT));
+  const assets: AssetFile[] = [];
+
+  for (const assetPath of paths) {
+    const { dir, name, ext } = path.posix.parse(assetPath);
+    const isVideo = VIDEO_EXTENSIONS.includes(ext.toLowerCase());
+
+    if (!isVideo && !IMAGE_EXTENSIONS.includes(ext.toLowerCase())) {
       continue;
     }
 
-    const extension = path.extname(entry.name).toLowerCase();
-    const kind = getKind(extension);
-
-    if (!kind) {
-      continue;
-    }
-
-    if (
-      kind === "image" &&
-      extension !== ".webp" &&
-      (await hasFile(path.join(folderPath, `${fileBaseName(entry.name)}.webp`)))
-    ) {
-      continue;
-    }
-
-    const category = getCategory(relativeSegments);
-
-    if (!category) {
+    if (!ASSET_CATEGORIES.some((category) => category === dir)) {
       throw new Error(
-        `${path.join(...relativeSegments, entry.name)} must be inside public/assets/${ASSET_CATEGORIES.join(" or public/assets/")}.`,
+        `${assetPath} must be directly inside public/assets/${ASSET_CATEGORIES.join(" or public/assets/")}.`,
       );
     }
 
-    const metadata = metadataMap.get(entry.name);
+    const item = metadata.get(assetPath);
 
-    if (!metadata) {
+    if (!item) {
       throw new Error(
-        `Missing metadata for ${path.join(...relativeSegments, entry.name)}. Add it to ${path.join(...relativeSegments, "data.json")}.`,
+        `Missing metadata for ${assetPath}. Add it to ${dir}/data.json.`,
       );
     }
 
-    const thumbnailFilePath = path.join(
-      THUMBNAIL_ROOT,
-      ...relativeSegments,
-      `${fileBaseName(entry.name)}.webp`,
-    );
-    const hasThumbnail = await hasFile(thumbnailFilePath);
-    const displayedDimensions =
-      kind === "video"
-        ? await readVideoDimensions(nextPath)
-        : hasThumbnail || kind === "image"
-          ? await readImageDimensions(
-              hasThumbnail ? thumbnailFilePath : nextPath,
-            )
-          : null;
+    if (onlyCategory && dir !== onlyCategory) {
+      continue;
+    }
 
-    files.push({
-      name: entry.name,
-      src: getAssetPublicSrc(relativeSegments, entry.name),
+    const src = withBasePath(`/assets/${assetPath}`);
+    const thumbnailPath = `${dir}/${name}.webp`;
+    const hasThumbnail = thumbnails.has(thumbnailPath);
+    const size = isVideo
+      ? await readVideoSize(path.join(ASSET_ROOT, assetPath))
+      : await readImageSize(
+          hasThumbnail
+            ? path.join(THUMBNAIL_ROOT, thumbnailPath)
+            : path.join(ASSET_ROOT, assetPath),
+        );
+
+    assets.push({
+      src,
       thumbnailSrc: hasThumbnail
-        ? getThumbnailPublicSrc(relativeSegments, entry.name)
-        : kind === "image"
-          ? getAssetPublicSrc(relativeSegments, entry.name)
-          : undefined,
-      kind,
-      title: metadata.title,
-      description: metadata.description,
-      date: metadata.date,
-      category,
-      ...(displayedDimensions ?? null),
+        ? withBasePath(`/assets-thumbs/${thumbnailPath}`)
+        : isVideo
+          ? undefined
+          : src,
+      kind: isVideo ? "video" : "image",
+      title: item.title,
+      description: item.description,
+      date: item.date,
+      ...size,
     });
   }
 
-  folders.sort((a, b) => a.name.localeCompare(b.name));
-  files.sort((a, b) => b.date.localeCompare(a.date));
-
-  return {
-    name: relativeSegments.at(-1) ?? "assets",
-    path: relativeSegments,
-    folders,
-    files,
-  };
-}
-
-async function getAssetTreeUncached() {
-  return readFolder(ASSET_ROOT, []);
-}
-
-export const getAssetTree = cache(getAssetTreeUncached);
-
-function collectFilesFromFolder(folder: AssetFolder): AssetFile[] {
-  const childFiles = folder.folders.flatMap(collectFilesFromFolder);
-
-  return [...folder.files, ...childFiles].sort(
-    (a, b) => Date.parse(b.date) - Date.parse(a.date),
-  );
-}
-
-export async function getAssets(category?: AssetCategory) {
-  const assets = collectFilesFromFolder(await getAssetTree());
-
-  return category
-    ? assets.filter((asset) => asset.category === category)
-    : assets;
+  return assets.sort((a, b) => b.date.localeCompare(a.date));
 }

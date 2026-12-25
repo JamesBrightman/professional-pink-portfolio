@@ -1,25 +1,30 @@
 "use client";
 
-import { useRef, useState, type FormEvent } from "react";
-import type {
-  DirectoryHandle,
-  DirectoryPickerWindow,
-  ImageBitmapWithOrientationOptions,
-  UploadFormProps,
-} from "@/components/upload/types";
-const localUploadHelperUrl =
-  process.env.NEXT_PUBLIC_LOCAL_UPLOAD_HELPER_URL ?? "";
-const THUMBNAIL_MAX_WIDTH = 420;
+import { type FormEvent, useState } from "react";
+import type { AssetMetadata } from "@/lib/assets";
 
-function isDirectoryHandle(value: unknown): value is DirectoryHandle {
-  return Boolean(value) && typeof value === "object";
-}
+type UploadFormProps = {
+  folderOptions: string[];
+};
+
+// TypeScript does not include this Chrome and Edge feature yet.
+type DirectoryPickerWindow = Window & {
+  showDirectoryPicker?: (options: {
+    mode: "readwrite";
+  }) => Promise<FileSystemDirectoryHandle>;
+};
+
+const localUploadHelperUrl = process.env.NEXT_PUBLIC_LOCAL_UPLOAD_HELPER_URL;
+const THUMBNAIL_MAX_WIDTH = 420;
+const labelClassName = "grid gap-2 text-sm font-medium text-[#121826]";
+const fieldClassName =
+  "rounded-md border border-[#d8e1ec] bg-white px-3 py-2 text-[#121826] outline-none transition placeholder:text-[#7a7f88] focus:border-[#c8d4e2]";
 
 async function getDirectoryHandle(
-  root: DirectoryHandle,
+  root: FileSystemDirectoryHandle,
   segments: string[],
   create = false,
-): Promise<DirectoryHandle> {
+) {
   let current = root;
 
   for (const segment of segments) {
@@ -29,83 +34,41 @@ async function getDirectoryHandle(
   return current;
 }
 
-async function readTextFile(
-  directoryHandle: DirectoryHandle,
+async function readFile(
+  directory: FileSystemDirectoryHandle,
   fileName: string,
-): Promise<string | null> {
+) {
   try {
-    const fileHandle = await directoryHandle.getFileHandle(fileName);
-    const file = await fileHandle.getFile();
-    return file.text();
+    return await (await directory.getFileHandle(fileName)).getFile();
   } catch {
     return null;
   }
 }
 
 async function writeFile(
-  directoryHandle: DirectoryHandle,
+  directory: FileSystemDirectoryHandle,
   fileName: string,
   data: BlobPart,
-): Promise<void> {
-  const fileHandle = await directoryHandle.getFileHandle(fileName, {
-    create: true,
-  });
-  const writable = await fileHandle.createWritable();
+) {
+  const file = await directory.getFileHandle(fileName, { create: true });
+  const writable = await file.createWritable();
   await writable.write(data);
   await writable.close();
 }
 
-async function fileExists(
-  directoryHandle: DirectoryHandle,
-  fileName: string,
-): Promise<boolean> {
-  try {
-    await directoryHandle.getFileHandle(fileName);
-    return true;
-  } catch {
-    return false;
-  }
+function isGif(file: File) {
+  return file.type === "image/gif" || /\.gif$/i.test(file.name);
 }
 
-async function convertImageToWebp(
-  file: File,
-  options?: {
-    maxWidth?: number;
-  },
-): Promise<Blob> {
-  if (file.type === "image/webp" && !options?.maxWidth) {
-    return file;
-  }
-
-  let imageBitmap: ImageBitmap;
-
-  try {
-    imageBitmap = await createImageBitmap(file, {
-      imageOrientation: "from-image",
-    } as ImageBitmapWithOrientationOptions);
-  } catch {
-    imageBitmap = await createImageBitmap(file);
-  }
-
+async function convertInBrowser(file: File, maxWidth?: number) {
+  const image = await createImageBitmap(file, {
+    imageOrientation: "from-image",
+  });
   const canvas = document.createElement("canvas");
-  const maxWidth = options?.maxWidth;
-  const targetWidth =
-    maxWidth && imageBitmap.width > maxWidth ? maxWidth : imageBitmap.width;
-  const targetHeight = Math.round(
-    imageBitmap.height * (targetWidth / imageBitmap.width),
-  );
-
-  canvas.width = targetWidth;
-  canvas.height = targetHeight;
-
-  const context = canvas.getContext("2d");
-  if (!context) {
-    imageBitmap.close();
-    throw new Error("Canvas is unavailable in this browser");
-  }
-
-  context.drawImage(imageBitmap, 0, 0, targetWidth, targetHeight);
-  imageBitmap.close();
+  canvas.width = Math.min(image.width, maxWidth ?? image.width);
+  canvas.height = Math.round(image.height * (canvas.width / image.width));
+  canvas.getContext("2d")?.drawImage(image, 0, 0, canvas.width, canvas.height);
+  image.close();
 
   const blob = await new Promise<Blob | null>((resolve) => {
     canvas.toBlob(resolve, "image/webp", maxWidth ? 0.76 : 0.9);
@@ -118,45 +81,12 @@ async function convertImageToWebp(
   return blob;
 }
 
-function fileBaseName(fileName: string) {
-  const dotIndex = fileName.lastIndexOf(".");
-  return dotIndex > 0 ? fileName.slice(0, dotIndex) : fileName;
-}
-
-function getTargetAsset(file: File) {
-  if (file.type === "image/webp") {
-    return {
-      fileName: `${fileBaseName(file.name)}.webp`,
-      data: file as BlobPart,
-      outputLabel: "webp",
-    };
-  }
-
-  return {
-    fileName: `${fileBaseName(file.name)}.webp`,
-    data: null as BlobPart | null,
-    outputLabel: isGif(file) ? "animated webp" : "webp",
-  };
-}
-
-function isGif(file: File) {
-  return file.type === "image/gif" || file.name.toLowerCase().endsWith(".gif");
-}
-
-async function convertWithLocalHelper(
-  file: File,
-  options?: {
-    maxWidth?: number;
-  },
-): Promise<Blob> {
-  if (!localUploadHelperUrl) {
-    throw new Error("Local upload helper is unavailable.");
-  }
-
+async function convertWithLocalHelper(file: File, maxWidth?: number) {
   const formData = new FormData();
   formData.append("file", file);
-  if (options?.maxWidth) {
-    formData.append("maxWidth", String(options.maxWidth));
+
+  if (maxWidth) {
+    formData.append("maxWidth", String(maxWidth));
   }
 
   const response = await fetch(`${localUploadHelperUrl}/convert`, {
@@ -165,36 +95,24 @@ async function convertWithLocalHelper(
   });
 
   if (!response.ok) {
-    let message = "Local conversion failed.";
+    const result = (await response.json().catch(() => null)) as {
+      error?: string;
+    } | null;
 
-    try {
-      const payload = (await response.json()) as { error?: string };
-      if (payload.error) {
-        message = payload.error;
-      }
-    } catch {}
-
-    throw new Error(message);
+    throw new Error(result?.error || "Local conversion failed.");
   }
 
   return response.blob();
 }
 
-async function buildUploadAsset(
-  file: File,
-  options?: {
-    maxWidth?: number;
-  },
-): Promise<BlobPart> {
-  if (file.type === "image/webp") {
-    if (!options?.maxWidth) {
-      return file;
-    }
+async function convertToWebp(file: File, maxWidth?: number) {
+  if (file.type === "image/webp" && !maxWidth) {
+    return file;
   }
 
   if (localUploadHelperUrl) {
     try {
-      return await convertWithLocalHelper(file, options);
+      return await convertWithLocalHelper(file, maxWidth);
     } catch (error) {
       if (isGif(file)) {
         throw error;
@@ -208,23 +126,79 @@ async function buildUploadAsset(
     );
   }
 
-  return convertImageToWebp(file, options);
+  return convertInBrowser(file, maxWidth);
+}
+
+async function addAsset(
+  repoRoot: FileSystemDirectoryHandle,
+  folder: string,
+  file: File,
+  details: Omit<AssetMetadata, "fileName">,
+) {
+  const assets = await getDirectoryHandle(repoRoot, [
+    "public",
+    "assets",
+    folder,
+  ]);
+  const thumbnails = await getDirectoryHandle(
+    repoRoot,
+    ["public", "assets-thumbs", folder],
+    true,
+  );
+  const originals = await getDirectoryHandle(repoRoot, ["originals"], true);
+  const fileName = `${file.name.replace(/(?<=.)\.[^.]*$/, "")}.webp`;
+
+  if (await readFile(assets, fileName)) {
+    throw new Error(
+      "An asset with that name already exists in the selected folder.",
+    );
+  }
+
+  if (await readFile(originals, file.name)) {
+    throw new Error(
+      "An original file with that name already exists in originals.",
+    );
+  }
+
+  const metadataFile = await readFile(assets, "data.json");
+  const metadata = JSON.parse(
+    (await metadataFile?.text()) ?? "[]",
+  ) as AssetMetadata[];
+
+  if (!Array.isArray(metadata)) {
+    throw new Error("data.json must contain an array of asset entries.");
+  }
+
+  if (metadata.some((item) => item.fileName === fileName)) {
+    throw new Error("Metadata already exists for that asset file.");
+  }
+
+  const asset = await convertToWebp(file);
+  const thumbnail = await convertToWebp(file, THUMBNAIL_MAX_WIDTH);
+
+  await writeFile(originals, file.name, file);
+  await writeFile(assets, fileName, asset);
+  await writeFile(thumbnails, fileName, thumbnail);
+  await writeFile(
+    assets,
+    "data.json",
+    `${JSON.stringify([...metadata, { fileName, ...details }], null, 2)}\n`,
+  );
+
+  return fileName;
 }
 
 export function UploadForm({ folderOptions }: UploadFormProps) {
-  const formRef = useRef<HTMLFormElement | null>(null);
-  const fileInputRef = useRef<HTMLInputElement | null>(null);
-  const [repoRootHandle, setRepoRootHandle] = useState<DirectoryHandle | null>(
+  const [repoRoot, setRepoRoot] = useState<FileSystemDirectoryHandle | null>(
     null,
   );
-  const [repoRootName, setRepoRootName] = useState<string>("");
-  const [status, setStatus] = useState<string | null>(null);
-  const [error, setError] = useState<string | null>(null);
+  const [status, setStatus] = useState("");
+  const [error, setError] = useState("");
   const [isSubmitting, setIsSubmitting] = useState(false);
 
   async function handlePickRepoRoot() {
-    setError(null);
-    setStatus(null);
+    setError("");
+    setStatus("");
 
     const pickerWindow = window as DirectoryPickerWindow;
 
@@ -239,13 +213,9 @@ export function UploadForm({ folderOptions }: UploadFormProps) {
       const handle = await pickerWindow.showDirectoryPicker({
         mode: "readwrite",
       });
-      if (!isDirectoryHandle(handle)) {
-        throw new Error("Invalid directory selection");
-      }
 
       await getDirectoryHandle(handle, ["public", "assets"]);
-      setRepoRootHandle(handle);
-      setRepoRootName(handle.name);
+      setRepoRoot(handle);
     } catch (selectionError) {
       if (
         selectionError instanceof DOMException &&
@@ -254,8 +224,7 @@ export function UploadForm({ folderOptions }: UploadFormProps) {
         return;
       }
 
-      setRepoRootHandle(null);
-      setRepoRootName("");
+      setRepoRoot(null);
       setError(
         "Select the root folder of this repo so the uploader can update public/assets.",
       );
@@ -264,44 +233,29 @@ export function UploadForm({ folderOptions }: UploadFormProps) {
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    setError(null);
-    setStatus(null);
+    setError("");
+    setStatus("");
 
-    if (!repoRootHandle) {
+    if (!repoRoot) {
       setError("Pick the repo root folder first.");
       return;
     }
 
     const form = event.currentTarget;
     const formData = new FormData(form);
-    const folderValue = formData.get("folder");
-    const dateValue = formData.get("date");
-    const titleValue = formData.get("title");
-    const descriptionValue = formData.get("description");
-    const fileValue = formData.get("file");
+    const getText = (name: string) => String(formData.get(name) ?? "").trim();
+    const folder = getText("folder");
+    const title = getText("title");
+    const description = getText("description");
+    const date = getText("date");
+    const file = formData.get("file");
 
-    if (
-      typeof folderValue !== "string" ||
-      typeof dateValue !== "string" ||
-      typeof titleValue !== "string" ||
-      typeof descriptionValue !== "string" ||
-      !(fileValue instanceof File)
-    ) {
-      setError("Missing required fields.");
-      return;
-    }
-
-    if (!folderValue.trim() || !dateValue.trim() || !titleValue.trim()) {
+    if (!title) {
       setError("Folder, date and title are required.");
       return;
     }
 
-    if (!/^\d{4}-\d{2}-\d{2}$/.test(dateValue.trim())) {
-      setError("Use YYYY-MM-DD for the date.");
-      return;
-    }
-
-    if (!fileValue.type.startsWith("image/")) {
+    if (!(file instanceof File) || !file.type.startsWith("image/")) {
       setError("Only image uploads are supported.");
       return;
     }
@@ -309,88 +263,16 @@ export function UploadForm({ folderOptions }: UploadFormProps) {
     setIsSubmitting(true);
 
     try {
-      const folderSegments = folderValue.split("/").filter(Boolean);
-      const assetDirectory = await getDirectoryHandle(repoRootHandle, [
-        "public",
-        "assets",
-        ...folderSegments,
-      ]);
-      const thumbnailDirectory = await getDirectoryHandle(
-        repoRootHandle,
-        ["public", "assets-thumbs", ...folderSegments],
-        true,
-      );
-      const originalsDirectory = await getDirectoryHandle(
-        repoRootHandle,
-        ["originals"],
-        true,
-      );
-
-      const originalName = fileValue.name;
-      const targetAsset = getTargetAsset(fileValue);
-      const outputName = targetAsset.fileName;
-
-      if (await fileExists(assetDirectory, outputName)) {
-        throw new Error(
-          `An asset with that name already exists in the selected folder.`,
-        );
-      }
-
-      if (await fileExists(originalsDirectory, originalName)) {
-        throw new Error(
-          "An original file with that name already exists in originals.",
-        );
-      }
-
-      const metadataRaw =
-        (await readTextFile(assetDirectory, "data.json")) ?? "[]";
-      const metadata = JSON.parse(metadataRaw) as Array<{
-        fileName: string;
-        title: string;
-        description?: string;
-        date: string;
-      }>;
-
-      if (!Array.isArray(metadata)) {
-        throw new Error("data.json must contain an array of asset entries.");
-      }
-
-      if (metadata.some((item) => item.fileName === outputName)) {
-        throw new Error("Metadata already exists for that asset file.");
-      }
-
-      const outputData =
-        targetAsset.data ?? (await buildUploadAsset(fileValue));
-      const thumbnailData = await buildUploadAsset(fileValue, {
-        maxWidth: THUMBNAIL_MAX_WIDTH,
+      const fileName = await addAsset(repoRoot, folder, file, {
+        title,
+        ...(description ? { description } : {}),
+        date,
       });
-
-      await writeFile(originalsDirectory, originalName, fileValue);
-      await writeFile(assetDirectory, outputName, outputData);
-      await writeFile(thumbnailDirectory, outputName, thumbnailData);
-
-      metadata.push({
-        fileName: outputName,
-        title: titleValue.trim(),
-        ...(descriptionValue.trim()
-          ? { description: descriptionValue.trim() }
-          : {}),
-        date: dateValue.trim(),
-      });
-
-      await writeFile(
-        assetDirectory,
-        "data.json",
-        `${JSON.stringify(metadata, null, 2)}\n`,
-      );
 
       setStatus(
-        `Added ${outputName} to ${folderValue} as ${targetAsset.outputLabel}, wrote a ${THUMBNAIL_MAX_WIDTH}px thumbnail, and copied ${originalName} into originals.`,
+        `Added ${fileName} to ${folder} as ${isGif(file) ? "animated webp" : "webp"}, wrote a ${THUMBNAIL_MAX_WIDTH}px thumbnail, and copied ${file.name} into originals.`,
       );
-      formRef.current?.reset();
-      if (fileInputRef.current) {
-        fileInputRef.current.value = "";
-      }
+      form.reset();
     } catch (submitError) {
       setError(
         submitError instanceof Error ? submitError.message : "Upload failed.",
@@ -408,8 +290,8 @@ export function UploadForm({ folderOptions }: UploadFormProps) {
         </p>
         <div className="mt-3 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
           <p className="text-sm text-[#5b6270]">
-            {repoRootHandle
-              ? `Connected to ${repoRootName}`
+            {repoRoot
+              ? `Connected to ${repoRoot.name}`
               : "Select the root folder of this repo."}
           </p>
           <button
@@ -417,36 +299,24 @@ export function UploadForm({ folderOptions }: UploadFormProps) {
             onClick={handlePickRepoRoot}
             className="rounded-full border border-[#d8e1ec] bg-white px-4 py-2 text-sm text-[#121826] transition hover:bg-[#f8fafc]"
           >
-            {repoRootHandle ? "Change repo root" : "Choose repo root"}
+            {repoRoot ? "Change repo root" : "Choose repo root"}
           </button>
         </div>
       </div>
 
-      <form ref={formRef} className="mt-6 grid gap-4" onSubmit={handleSubmit}>
-        <label className="grid gap-2 text-sm font-medium text-[#121826]">
+      <form className="mt-6 grid gap-4" onSubmit={handleSubmit}>
+        <label className={labelClassName}>
           Folder
-          <select
-            name="folder"
-            required
-            defaultValue={folderOptions[0] ?? ""}
-            className="rounded-md border border-[#d8e1ec] bg-white px-3 py-2 text-[#121826] outline-none transition focus:border-[#c8d4e2]"
-          >
+          <select name="folder" required className={fieldClassName}>
             {folderOptions.map((folder) => (
-              <option
-                key={folder}
-                value={folder}
-                className="bg-white text-[#121826]"
-              >
-                {folder.replaceAll("/", " / ")}
-              </option>
+              <option key={folder}>{folder}</option>
             ))}
           </select>
         </label>
 
-        <label className="grid gap-2 text-sm font-medium text-[#121826]">
+        <label className={labelClassName}>
           Image
           <input
-            ref={fileInputRef}
             name="file"
             type="file"
             accept="image/*"
@@ -456,46 +326,52 @@ export function UploadForm({ folderOptions }: UploadFormProps) {
         </label>
 
         <div className="grid gap-4 md:grid-cols-2">
-          <label className="grid gap-2 text-sm font-medium text-[#121826]">
+          <label className={labelClassName}>
             Date
             <input
               name="date"
               type="date"
               required
-              className="rounded-md border border-[#d8e1ec] bg-white px-3 py-2 text-[#121826] outline-none transition focus:border-[#c8d4e2]"
+              className={fieldClassName}
             />
           </label>
 
-          <label className="grid gap-2 text-sm font-medium text-[#121826]">
+          <label className={labelClassName}>
             Title
             <input
               name="title"
               type="text"
               required
               placeholder="Shown on hover and full screen"
-              className="rounded-md border border-[#d8e1ec] bg-white px-3 py-2 text-[#121826] outline-none transition placeholder:text-[#7a7f88] focus:border-[#c8d4e2]"
+              className={fieldClassName}
             />
           </label>
         </div>
 
-        <label className="grid gap-2 text-sm font-medium text-[#121826]">
+        <label className={labelClassName}>
           Description (optional)
           <textarea
             name="description"
             rows={5}
             placeholder="Write-up shown when the piece is open full screen"
-            className="rounded-md border border-[#d8e1ec] bg-white px-3 py-2 text-[#121826] outline-none transition placeholder:text-[#7a7f88] focus:border-[#c8d4e2]"
+            className={fieldClassName}
           />
         </label>
 
         {error ? (
-          <div className="rounded-md border border-[#fecdd3] bg-[#fff1f2] px-4 py-3 text-sm text-[#9f1239]">
+          <div
+            role="alert"
+            className="rounded-md border border-[#fecdd3] bg-[#fff1f2] px-4 py-3 text-sm text-[#9f1239]"
+          >
             {error}
           </div>
         ) : null}
 
         {status ? (
-          <div className="rounded-md border border-[#bbf7d0] bg-[#f0fdf4] px-4 py-3 text-sm text-[#166534]">
+          <div
+            role="status"
+            className="rounded-md border border-[#bbf7d0] bg-[#f0fdf4] px-4 py-3 text-sm text-[#166534]"
+          >
             {status}
           </div>
         ) : null}

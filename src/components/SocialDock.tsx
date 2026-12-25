@@ -2,16 +2,14 @@
 
 import { type MouseEvent, type PointerEvent, useRef, useState } from "react";
 import { CvLink } from "@/components/CvLink";
-import { socialLinks } from "@/components/gallery/galleryConstants";
-import { InstagramIcon } from "@/components/icons/InstagramIcon";
-import { TikTokIcon } from "@/components/icons/TikTokIcon";
-import { YouTubeIcon } from "@/components/icons/YouTubeIcon";
+import { SocialIcon } from "@/components/icons/SocialIcon";
 
 const links = [
-  { label: "TikTok", href: socialLinks.tikTok, Icon: TikTokIcon },
-  { label: "YouTube", href: socialLinks.youTube, Icon: YouTubeIcon },
-  { label: "Instagram", href: socialLinks.instagram, Icon: InstagramIcon },
-];
+  { name: "TikTok", href: "https://www.tiktok.com/@bigpinkenergy" },
+  { name: "YouTube", href: "https://www.youtube.com/@bigpinkenergy" },
+  { name: "Instagram", href: "https://www.instagram.com/bigpinkenergy/" },
+] as const;
+const email = "bigpinkenergy@gmail.com";
 
 export function SocialDock() {
   const [isOpen, setIsOpen] = useState(false);
@@ -52,24 +50,24 @@ export function SocialDock() {
       >
         <div className="flex flex-col items-center gap-3 rounded-[18px] border-2 border-brand bg-white px-5 py-4 text-brand shadow-lg">
           <div className="flex gap-3">
-            {links.map(({ label, href, Icon }) => (
+            {links.map(({ name, href }) => (
               <a
-                key={label}
+                key={name}
                 href={href}
-                aria-label={label}
+                aria-label={name}
                 target="_blank"
                 rel="noreferrer noopener"
                 className="flex h-11 w-11 items-center justify-center rounded-full transition hover:-translate-y-1 hover:scale-110 hover:bg-brand hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-brand"
               >
-                <Icon />
+                <SocialIcon name={name} />
               </a>
             ))}
           </div>
           <a
-            href="mailto:bigpinkenergy@gmail.com"
+            href={`mailto:${email}`}
             className="text-sm font-medium text-foreground hover:underline"
           >
-            bigpinkenergy@gmail.com
+            {email}
           </a>
           <CvLink location="social_dock" />
         </div>

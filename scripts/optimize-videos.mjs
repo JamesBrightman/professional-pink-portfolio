@@ -6,11 +6,10 @@ import fs from "node:fs/promises";
 import os from "node:os";
 import path from "node:path";
 import ffprobe from "ffprobe-static";
+import { assetRoot, listFiles, megabytes, originalRoot } from "./media.mjs";
 
-const assetRoot = path.join(process.cwd(), "public", "assets");
-const originalRoot = path.join(process.cwd(), "originals");
 const ffmpegPath = process.env.FFMPEG_PATH ?? "ffmpeg";
-const videoExtensions = new Set([".mov", ".mp4", ".webm"]);
+const videoExtensions = [".mov", ".mp4", ".webm"];
 const maxSide = 1920;
 const qualityLevels = [23, 25, 27]; // x264 CRF: higher is smaller
 const minSimilarity = 0.985; // SSIM against the source, where 1 is identical
@@ -20,7 +19,6 @@ const args = process.argv.slice(2);
 const dryRun = args.includes("--dry-run");
 const nameFilters = args.filter((arg) => !arg.startsWith("--"));
 
-const megabytes = (bytes) => `${(bytes / 1e6).toFixed(1)} MB`;
 const stem = (fileName) => path.parse(fileName).name.toLowerCase();
 
 function run(command, commandArgs) {
@@ -41,21 +39,6 @@ function run(command, commandArgs) {
         : reject(new Error(`${command} failed: ${stderr.slice(-1000)}`)),
     );
   });
-}
-
-async function listVideos(root) {
-  const entries = await fs.readdir(root, {
-    recursive: true,
-    withFileTypes: true,
-  });
-
-  return entries
-    .filter(
-      (entry) =>
-        entry.isFile() &&
-        videoExtensions.has(path.extname(entry.name).toLowerCase()),
-    )
-    .map((entry) => path.join(entry.parentPath, entry.name));
 }
 
 async function probe(filePath) {
@@ -202,12 +185,12 @@ async function main() {
 
   // A video with a source in originals/ has already been compressed.
   const finished = new Set(
-    (await listVideos(originalRoot)).map((file) => stem(file)),
+    (await listFiles(originalRoot, videoExtensions)).map((file) => stem(file)),
   );
   const tempFolder = await fs.mkdtemp(path.join(os.tmpdir(), "videos-"));
 
   try {
-    for (const source of await listVideos(assetRoot)) {
+    for (const source of await listFiles(assetRoot, videoExtensions)) {
       const label = path.relative(assetRoot, source);
 
       if (

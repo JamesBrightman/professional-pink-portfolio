@@ -1,6 +1,9 @@
 import { AssetGallery } from "@/components/gallery/AssetGallery";
-import { getAssets } from "@/lib/assets";
-import type { PortfolioPageProps } from "@/components/types";
+import { type AssetCategory, getAssets } from "@/lib/assets";
+
+type PortfolioPageProps = {
+  category?: AssetCategory;
+};
 
 export async function PortfolioPage({ category }: PortfolioPageProps) {
   const assets = await getAssets(category);

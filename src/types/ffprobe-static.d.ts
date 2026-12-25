@@ -1,7 +1,5 @@
 declare module "ffprobe-static" {
-  const ffprobeStatic: {
-    path: string | null;
-  };
+  const ffprobeStatic: { path: string };
 
   export default ffprobeStatic;
 }

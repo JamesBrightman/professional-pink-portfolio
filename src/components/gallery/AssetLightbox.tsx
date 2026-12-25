@@ -1,10 +1,8 @@
 "use client";
 /* eslint-disable @next/next/no-img-element */
+import { useLayoutEffect, useRef } from "react";
 import type { AssetFile } from "@/lib/assets";
-import {
-  attemptVideoAutoplay,
-  formatAssetYear,
-} from "@/components/gallery/galleryUtils";
+import { playMuted } from "@/components/gallery/playMuted";
 import { CloseIcon } from "@/components/icons/CloseIcon";
 
 const mediaClassName =
@@ -16,17 +14,30 @@ type AssetLightboxProps = {
 };
 
 export function AssetLightbox({ asset, onClose }: AssetLightboxProps) {
+  const dialogRef = useRef<HTMLDialogElement>(null);
+
+  // A modal dialog keeps keyboard focus inside it, then returns it to the
+  // gallery item when it closes.
+  useLayoutEffect(() => {
+    const dialog = dialogRef.current;
+    dialog?.showModal();
+
+    return () => dialog?.close();
+  }, []);
+
   return (
-    <div
-      role="dialog"
-      aria-modal="true"
+    <dialog
+      ref={dialogRef}
       aria-label={asset.title}
-      className="fixed inset-0 z-50 overflow-y-auto bg-white/95"
+      className="h-full max-h-none w-full max-w-none overflow-y-auto bg-white/95 text-foreground backdrop:bg-transparent"
       onClick={onClose}
+      onCancel={(event) => {
+        event.preventDefault();
+        onClose();
+      }}
     >
       <button
         type="button"
-        autoFocus
         aria-label="Close"
         onClick={(event) => {
           event.stopPropagation();
@@ -44,7 +55,7 @@ export function AssetLightbox({ asset, onClose }: AssetLightboxProps) {
         >
           {asset.kind === "video" ? (
             <video
-              ref={attemptVideoAutoplay}
+              ref={playMuted}
               src={asset.src}
               poster={asset.thumbnailSrc}
               autoPlay
@@ -68,9 +79,7 @@ export function AssetLightbox({ asset, onClose }: AssetLightboxProps) {
             <h2 className="text-2xl font-semibold leading-tight text-brand">
               {asset.title}
             </h2>
-            <p className="mt-2 text-sm font-medium">
-              {formatAssetYear(asset.date)}
-            </p>
+            <p className="mt-2 text-sm font-medium">{asset.date.slice(0, 4)}</p>
             {asset.description ? (
               <p className="mt-7 whitespace-pre-line text-base leading-7">
                 {asset.description}
@@ -79,6 +88,6 @@ export function AssetLightbox({ asset, onClose }: AssetLightboxProps) {
           </div>
         </div>
       </div>
-    </div>
+    </dialog>
   );
 }

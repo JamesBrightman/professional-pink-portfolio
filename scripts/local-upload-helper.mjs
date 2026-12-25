@@ -1,6 +1,6 @@
 import http from "node:http";
 import { Readable } from "node:stream";
-import sharp from "sharp";
+import { toWebp } from "./media.mjs";
 
 const host = "127.0.0.1";
 const port = Number(process.env.LOCAL_UPLOAD_HELPER_PORT ?? "3210");
@@ -9,7 +9,6 @@ const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
   "Access-Control-Allow-Methods": "GET,POST,OPTIONS",
   "Access-Control-Allow-Headers": "Content-Type",
-  "Access-Control-Expose-Headers": "X-Output-Filename",
   "Cache-Control": "no-store",
 };
 
@@ -19,11 +18,6 @@ function writeJson(response, statusCode, payload) {
     "Content-Type": "application/json; charset=utf-8",
   });
   response.end(`${JSON.stringify(payload)}\n`);
-}
-
-function fileBaseName(fileName) {
-  const dotIndex = fileName.lastIndexOf(".");
-  return dotIndex > 0 ? fileName.slice(0, dotIndex) : fileName;
 }
 
 function parseOptionalPositiveInteger(value) {
@@ -73,33 +67,14 @@ const server = http.createServer(async (request, response) => {
       return;
     }
 
-    const extension = file.name.includes(".")
-      ? file.name.slice(file.name.lastIndexOf(".")).toLowerCase()
-      : "";
-    const inputBuffer = Buffer.from(await file.arrayBuffer());
-    const transformer = sharp(inputBuffer, {
-      animated: file.type === "image/gif" || extension === ".gif",
-      limitInputPixels: false,
-    }).rotate();
-
-    if (maxWidth) {
-      transformer.resize({
-        width: maxWidth,
-        withoutEnlargement: true,
-      });
-    }
-
-    const outputBuffer = await transformer
-      .webp({
-        quality: maxWidth ? 76 : 90,
-        effort: 6,
-      })
-      .toBuffer();
+    const outputBuffer = await toWebp(Buffer.from(await file.arrayBuffer()), {
+      animated: file.type === "image/gif" || /\.gif$/i.test(file.name),
+      ...(maxWidth ? { resize: { width: maxWidth } } : { quality: 90 }),
+    }).toBuffer();
 
     response.writeHead(200, {
       ...corsHeaders,
       "Content-Type": "image/webp",
-      "X-Output-Filename": `${fileBaseName(file.name)}.webp`,
     });
     response.end(outputBuffer);
   } catch (error) {

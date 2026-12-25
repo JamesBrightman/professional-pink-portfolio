@@ -6,6 +6,8 @@ const staticBasePath = process.env.PAGES_BASE_PATH ?? "";
 
 const nextConfig: NextConfig = {
   reactCompiler: true,
+  // Bundling this package would break the path to its binary.
+  serverExternalPackages: ["ffprobe-static"],
   ...(isStaticExport
     ? {
         output: "export",
