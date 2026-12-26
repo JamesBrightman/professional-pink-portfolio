@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { type FormEvent, useState } from "react";
 import { pushAnalyticsEvent } from "@/components/analytics/analytics";
 
 const WEB3FORMS_ACCESS_KEY = "0298bff7-9490-4cde-9a42-26922dc72d82";
@@ -8,30 +8,23 @@ const fieldClassName =
   "w-full rounded-[1.2rem] border-2 border-brand/40 bg-white px-4 py-3 text-foreground outline-none transition placeholder:text-foreground/55 focus:border-brand disabled:cursor-not-allowed disabled:opacity-50";
 
 export function AboutContactForm() {
-  const [name, setName] = useState("");
-  const [email, setEmail] = useState("");
-  const [projectType, setProjectType] = useState("");
-  const [message, setMessage] = useState("");
   const [status, setStatus] = useState<"idle" | "sending" | "sent" | "error">(
     "idle",
   );
 
-  const handleSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
+  const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
-    setStatus("sending");
-    const formData = new FormData(event.currentTarget);
+    const form = event.currentTarget;
+    // Read the fields before they are disabled, which would leave them out.
+    const fields = Object.fromEntries(new FormData(form));
+    const projectType = String(fields.project_type);
+    const track = (eventName: string) =>
+      pushAnalyticsEvent(eventName, {
+        form_name: "about_contact_form",
+        project_type: projectType || "unspecified",
+      });
 
-    const payload = {
-      access_key: WEB3FORMS_ACCESS_KEY,
-      subject: projectType
-        ? `Portfolio enquiry: ${projectType}`
-        : "Portfolio enquiry",
-      name,
-      email,
-      project_type: projectType,
-      message,
-      botcheck: formData.get("botcheck") ?? "",
-    };
+    setStatus("sending");
 
     try {
       const response = await fetch("https://api.web3forms.com/submit", {
@@ -40,7 +33,13 @@ export function AboutContactForm() {
           "Content-Type": "application/json",
           Accept: "application/json",
         },
-        body: JSON.stringify(payload),
+        body: JSON.stringify({
+          access_key: WEB3FORMS_ACCESS_KEY,
+          subject: projectType
+            ? `Portfolio enquiry: ${projectType}`
+            : "Portfolio enquiry",
+          ...fields,
+        }),
       });
       const result = (await response.json()) as { success?: boolean };
 
@@ -48,108 +47,82 @@ export function AboutContactForm() {
         throw new Error("Submission failed");
       }
 
-      pushAnalyticsEvent("email_send_success", {
-        form_name: "about_contact_form",
-        project_type: projectType || "unspecified",
-      });
-      setName("");
-      setEmail("");
-      setProjectType("");
-      setMessage("");
+      track("email_send_success");
+      form.reset();
       setStatus("sent");
     } catch {
-      pushAnalyticsEvent("email_send_error", {
-        form_name: "about_contact_form",
-        project_type: projectType || "unspecified",
-      });
+      track("email_send_error");
       setStatus("error");
     }
   };
 
   return (
     <form onSubmit={handleSubmit} className="space-y-4">
-      <input
-        type="text"
-        name="botcheck"
-        tabIndex={-1}
-        autoComplete="off"
-        className="hidden"
-      />
+      <fieldset
+        disabled={status === "sending" || status === "sent"}
+        className="min-w-0 space-y-4"
+      >
+        <input
+          type="text"
+          name="botcheck"
+          tabIndex={-1}
+          autoComplete="off"
+          className="hidden"
+        />
 
-      <div className="grid gap-4 sm:grid-cols-2">
-        <label className="block">
-          <span className="sr-only">Name</span>
+        <div className="grid gap-4 sm:grid-cols-2">
           <input
             type="text"
             name="name"
-            value={name}
-            onChange={(event) => setName(event.target.value)}
-            disabled={status === "sent" || status === "sending"}
-            className={fieldClassName}
+            autoComplete="name"
+            aria-label="Name"
             placeholder="NAME"
+            className={fieldClassName}
           />
-        </label>
-
-        <label className="block">
-          <span className="sr-only">Email</span>
           <input
             type="email"
             name="email"
-            value={email}
-            onChange={(event) => setEmail(event.target.value)}
-            disabled={status === "sent" || status === "sending"}
-            className={fieldClassName}
+            autoComplete="email"
+            aria-label="Email"
             placeholder="EMAIL"
             required
+            className={fieldClassName}
           />
-        </label>
-      </div>
+        </div>
 
-      <label className="block">
-        <span className="sr-only">Project type</span>
         <input
           type="text"
-          name="projectType"
-          value={projectType}
-          onChange={(event) => setProjectType(event.target.value)}
-          disabled={status === "sent" || status === "sending"}
-          className={fieldClassName}
+          name="project_type"
+          aria-label="Project type"
           placeholder="PROJECT TYPE"
+          className={`block ${fieldClassName}`}
         />
-      </label>
 
-      <label className="block">
-        <span className="sr-only">Message</span>
         <textarea
           name="message"
-          value={message}
-          onChange={(event) => setMessage(event.target.value)}
-          disabled={status === "sent" || status === "sending"}
-          rows={6}
-          className={fieldClassName}
+          aria-label="Message"
           placeholder="MESSAGE"
+          rows={6}
           required
+          className={fieldClassName}
         />
-      </label>
 
-      <div>
         <button
           type="submit"
-          disabled={status === "sent" || status === "sending"}
           className="rounded-full border border-[#8b0f57] bg-[#8b0f57] px-6 py-3 text-sm font-semibold text-white transition hover:bg-[#6f0c45] focus:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50"
         >
           {status === "sending" ? "SENDING" : "SUBMIT"}
         </button>
-      </div>
+      </fieldset>
 
       {status === "sent" ? (
-        <p className="text-center text-sm font-semibold text-foreground">
+        <p role="status" className="text-center text-sm font-semibold">
           Thanks for your email!
         </p>
       ) : null}
 
       {status === "error" ? (
-        <p className="text-sm font-semibold text-foreground">
+        <p role="alert" className="text-sm font-semibold">
           SOMETHING WENT WRONG. PLEASE TRY AGAIN.
         </p>
       ) : null}

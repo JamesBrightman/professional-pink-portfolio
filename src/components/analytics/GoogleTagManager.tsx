@@ -1,7 +1,6 @@
 import Script from "next/script";
+import { gtmId } from "@/components/analytics/analytics";
 import { PageViewTracker } from "@/components/analytics/PageViewTracker";
-
-const gtmId = process.env.NEXT_PUBLIC_GTM_ID;
 
 export function GoogleTagManager() {
   if (!gtmId) {

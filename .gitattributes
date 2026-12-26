@@ -1,0 +1,2 @@
+# Keep the same line endings on Windows and Mac, so Prettier agrees.
+* text=auto eol=lf
