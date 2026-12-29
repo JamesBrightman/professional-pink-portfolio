@@ -83,7 +83,7 @@ Add `-- --dry-run` to see the savings first, or part of a file name to do only t
 
 ### Replace the CV
 
-Overwrite `public/cv.pdf`. The current file is a placeholder.
+Overwrite `public/cv.pdf`, keeping the same file name.
 
 ## Commands
 
